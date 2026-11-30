@@ -255,6 +255,8 @@ export const faq = [
   },
 ];
 
+export const bookingUrl = 'https://calendly.com/onoriagaariel/30min';
+
 export const servicesMailto =
   `mailto:${email}?subject=${encodeURIComponent('Project inquiry: [your company]')}` +
   `&body=${encodeURIComponent("What you sell and how many locations:\n\nWhat is breaking today:\n\nTimeline:\n")}`;
@@ -285,7 +287,7 @@ export const services = {
     stack: ['Rust', 'TypeScript', 'SolidJS', 'PostgreSQL'],
   },
   steps: [
-    { title: 'Intro call (20 min, free).', text: 'You tell me what is breaking; I tell you honestly whether I am the right fit.' },
+    { title: 'Intro call (30 min, free).', text: 'You tell me what is breaking; I tell you honestly whether I am the right fit.' },
     { title: 'Paid discovery (1 week, fixed price).', text: 'I map your workflow and data and deliver a written plan with scope, cost and timeline. It is yours to keep even if we stop there.' },
     { title: 'Build in weekly increments.', text: 'You see working software every week, not a big reveal at the end.' },
     { title: 'Run and support.', text: 'Optional monthly retainer for hosting, fixes and new features.' },

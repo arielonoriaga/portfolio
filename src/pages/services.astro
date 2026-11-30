@@ -1,5 +1,5 @@
 ---
-import { site, person, email, mailto, services, servicesMailto } from '../data/profile';
+import { site, person, email, mailto, services, servicesMailto, bookingUrl } from '../data/profile';
 const title = `Custom inventory, POS & operations software — ${person.name}`;
 const description = services.dek;
 const { caseStudy } = services;
@@ -36,7 +36,7 @@ const { caseStudy } = services;
       <h1>{services.headline}</h1>
       <p class="dek">{services.dek}</p>
       <p class="cta">
-        <a class="btn primary" href={servicesMailto}>Book a 20-min intro call</a>
+        <a class="btn primary" href={bookingUrl}>Book a 30-min intro call</a>
         <a class="btn" href="#work">See what I’ve built</a>
       </p>
 
@@ -86,7 +86,8 @@ const { caseStudy } = services;
         <h2>Running on spreadsheets or a POS that doesn’t fit?</h2>
         <p>Send three lines: what you sell, what is breaking, and your timeline. I reply within one business day.</p>
         <p class="cta">
-          <a class="btn primary" href={servicesMailto}>{email}</a>
+          <a class="btn primary" href={bookingUrl}>Book a 30-min call</a>
+          <a class="btn" href={servicesMailto}>{email}</a>
           <a class="btn" href={person.linkedin}>LinkedIn</a>
         </p>
       </section>
