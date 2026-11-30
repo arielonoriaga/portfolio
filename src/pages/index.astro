@@ -6,7 +6,7 @@
 // games in general (HUD, achievements, quest log, crafting grid, inventory), all original
 // art. Motion is CSS/SVG only, no JavaScript, and switches off under prefers-reduced-motion.
 import {
-  email, mailto, site, person, description, offers, faq, achievements, huggianModules, mainQuest, workspaceSplit, crafting, sideQuests,
+  email, mailto, bookingUrl, site, person, description, offers, faq, achievements, huggianModules, mainQuest, workspaceSplit, crafting, sideQuests,
   experience, openSource, hotbar, skills,
 } from '../data/profile';
 import { posts } from '../data/writing';
@@ -102,9 +102,10 @@ const goatcounter = '';
           <span>Ariel Onoriaga</span>
         </a>
         <nav class="hud-nav" aria-label="Sections">
-          <a href="#open-source">Open Source</a>
           <a href="#work">Work</a>
           <a href="#record">Proof</a>
+          <a href="#open-source">Open Source</a>
+          <a href="/services/">Services</a>
           <a href="/writing/">Writing</a>
           <a href="/cv/">CV</a>
         </nav>
@@ -134,11 +135,14 @@ const goatcounter = '';
             years in, shipping GLI-certified AWS systems and the Huggian Rust/TypeScript suite.
           </p>
           <nav class="cta" aria-label="Contact">
-            <a class="btn primary" href={mailto}>Email me</a>
-            <a class="btn" href="https://www.linkedin.com/in/arielonoriaga/">LinkedIn</a>
-            <a class="btn" href="https://github.com/arielonoriaga">GitHub</a>
+            <a class="btn primary" href={bookingUrl}>Book a 30-min call</a>
+            <a class="btn" href={mailto}>Email me</a>
             <a class="btn" href="/ariel-onoriaga-cv.pdf">CV (PDF)</a>
           </nav>
+          <p class="links">
+            <a href={person.linkedin}>LinkedIn</a> · <a href={person.github}>GitHub</a> ·
+            <a class="door" href="/services/">Need software built for your business? Services &amp; prices →</a>
+          </p>
         </div>
 
         <div class="stage">
@@ -214,49 +218,6 @@ const goatcounter = '';
         </ul>
       </section>
 
-      <section id="open-source">
-        <p class="tag" aria-hidden="true">Open-source drops</p>
-        <h2 class="h">Open source</h2>
-        <p class="note">Most of my product code is private. These are the projects you can read.</p>
-        <ul class="oss">
-          {openSource.map((o) => (
-            <li>
-              <a href={o.href}>{o.name}</a>
-              <span class="lang">{o.lang}</span>
-              <p>{o.what}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="services">
-        <p class="tag" aria-hidden="true">Party role</p>
-        <h2 class="h">What I can take off your plate</h2>
-        <ol class="offers">
-          {offers.map((o) => (
-            <li>
-              <h3>{o.title}</h3>
-              <p>{o.text}</p>
-              <p class="done">{o.proof}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="about" class="about">
-        <p class="tag" aria-hidden="true">How I play</p>
-        <h2 class="h">How I work</h2>
-        <p class="big">
-          I’m most useful where <mark>AI agents meet production state</mark> and mistakes cost
-          money: deterministic tool-call guardrails, MCP memory, idempotent payments and
-          multi-tenant backends that survive retries.
-        </p>
-        <p>
-          I build AI-native with strict verification gates — the same architecture, review and test
-          discipline I use to ship autonomous workflows safely to paying users.
-        </p>
-      </section>
-
       <section id="work">
         <p class="tag" aria-hidden="true">Quest log</p>
         <h2 class="h">Selected work</h2>
@@ -316,6 +277,50 @@ const goatcounter = '';
       </section>
 
       <Proof />
+
+      <section id="open-source">
+        <p class="tag" aria-hidden="true">Open-source drops</p>
+        <h2 class="h">Open source</h2>
+        <p class="note">Most of my product code is private. These are the projects you can read.</p>
+        <ul class="oss">
+          {openSource.map((o) => (
+            <li>
+              <a href={o.href}>{o.name}</a>
+              <span class="lang">{o.lang}</span>
+              <p>{o.what}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="services">
+        <p class="tag" aria-hidden="true">Party role</p>
+        <h2 class="h">What I can take off your plate</h2>
+        <ol class="offers">
+          {offers.map((o) => (
+            <li>
+              <h3>{o.title}</h3>
+              <p>{o.text}</p>
+              <p class="done">{o.proof}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="note more-door">Running a business that needs inventory, point-of-sale or operations software? <a href="/services/">See fixed-price projects and rates →</a></p>
+      </section>
+
+      <section id="about" class="about">
+        <p class="tag" aria-hidden="true">How I play</p>
+        <h2 class="h">How I work</h2>
+        <p class="big">
+          I’m most useful where <mark>AI agents meet production state</mark> and mistakes cost
+          money: deterministic tool-call guardrails, MCP memory, idempotent payments and
+          multi-tenant backends that survive retries.
+        </p>
+        <p>
+          I build AI-native with strict verification gates — the same architecture, review and test
+          discipline I use to ship autonomous workflows safely to paying users.
+        </p>
+      </section>
 
       <section id="experience">
         <p class="tag" aria-hidden="true">Campaign history</p>
@@ -400,13 +405,14 @@ const goatcounter = '';
       <section id="contact" class="coop">
         <div>
           <p class="tag">Player two wanted</p>
-          <h2>Hiring a Senior AI or Backend Engineer?</h2>
+          <h2>Hiring, or need something built?</h2>
           <p>
-            Send a short note about your team, the hard problem on your roadmap, and your timeline.
-            Full-time remote or senior contract on US hours (UTC−3).
+            Book a call or send a short note about your team, the hard problem on your roadmap, and your timeline.
+            Full-time remote, senior contract or fixed-price projects on US hours (UTC−3).
           </p>
           <p class="cta">
-            <a class="btn primary" href={mailto}>{email}</a>
+            <a class="btn primary" href={bookingUrl}>Book a 30-min call</a>
+            <a class="btn" href={mailto}>{email}</a>
             <a class="btn" href="https://www.linkedin.com/in/arielonoriaga/">LinkedIn</a>
             <a class="btn" href="/ariel-onoriaga-cv.pdf">CV (PDF)</a>
           </p>
@@ -530,6 +536,10 @@ const goatcounter = '';
   .lede { font-family: var(--display); font-weight: 700; font-size: clamp(1.28rem, 2.4vw, 1.7rem); line-height: 1.24; max-width: 34rem; margin-top: 1.35rem; letter-spacing: -0.01em; }
   .proof { max-width: 32rem; color: var(--ink-soft); }
   .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; }
+  .links { margin: 1rem 0 0; font-size: 1rem; color: var(--ink-soft); max-width: 34rem; }
+  .links a { font-weight: 700; }
+  .links .door { display: inline-block; margin-top: 0.35rem; }
+  .more-door { margin-top: 1.75rem; }
   .btn { display: inline-block; padding: 0.65rem 1.15rem; border: 3px solid var(--ink); border-radius: 2px; background: var(--surface); color: var(--ink);
     text-decoration: none; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); transition: translate 0.12s, box-shadow 0.12s; }
   .btn:hover { translate: -2px -2px; box-shadow: 6px 6px 0 var(--ink); }
@@ -643,7 +653,7 @@ const goatcounter = '';
   .stack span { font-family: var(--pixel); font-size: 0.9rem; padding: 0.05rem 0.5rem; border: 2px solid var(--ink); background: var(--deep); color: var(--ink); }
   .more { margin: 0.6rem 0 0; font-weight: 700; }
   .quest.main { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.5rem 2.5rem; align-items: start; border-left-width: 12px; border-left-color: var(--orange); }
-  .quest.main h3 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+  .quest.main h3 { font-size: clamp(1.7rem, 2.9vw, 2.2rem); }
   .quest.craft { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: center; margin: 1.75rem 0 0 clamp(0rem, 6vw, 5rem); background: var(--deep); }
   .bench { display: flex; align-items: center; gap: 0.9rem; font-family: var(--pixel); }
   .bench .grid { display: grid; grid-template-columns: repeat(2, 4.8rem); gap: 0.35rem; }
