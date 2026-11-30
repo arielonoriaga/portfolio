@@ -231,7 +231,7 @@ export const faq = [
   },
   {
     q: 'What roles or engagements is Ariel open to?',
-    a: 'Full-time remote roles (Senior AI Engineer, Forward Deployed Engineer, Senior Backend / Distributed Systems Engineer) and senior contract engagements with US or global teams. Full workday overlap with US Eastern/Central.',
+    a: 'Full-time remote roles (Senior AI Engineer, Forward Deployed Engineer, Senior Backend / Distributed Systems Engineer), senior contract engagements with US or global teams, and fixed-price custom software projects for businesses (inventory, point of sale, operations and integrations). Full workday overlap with US Eastern/Central.',
   },
   {
     q: 'What kind of AI Engineering does he specialize in?',
@@ -239,7 +239,7 @@ export const faq = [
   },
   {
     q: 'Will running Huggian conflict with a full-time engineering role?',
-    a: `No. Huggian is a mature, automated production lab running on rollback-safe infrastructure for ${shopRhythm.shops} small local shops. It does not require daytime hours, and his primary focus is joining one high-bar engineering team full-time.`,
+    a: `No. Huggian is a mature, automated production lab running on rollback-safe infrastructure for ${shopRhythm.shops} small local shops. It does not require daytime hours, so he is available for a full-time role or for contract and project work.`,
   },
   {
     q: 'Most of his product code is private. What can a hiring team inspect?',
@@ -254,3 +254,45 @@ export const faq = [
     a: 'AI-native with strict verification: agents draft code inside explicit architecture, guardrail hooks, adversarial review and automated test gates — the same discipline he brings to shipping agentic features for users.',
   },
 ];
+
+export const servicesMailto =
+  `mailto:${email}?subject=${encodeURIComponent('Project inquiry: [your company]')}` +
+  `&body=${encodeURIComponent("What you sell and how many locations:\n\nWhat is breaking today:\n\nTimeline:\n")}`;
+
+export const services = {
+  headline: 'Inventory, point-of-sale and operations software your off-the-shelf tools can’t handle.',
+  dek: 'For retail chains, distributors and agencies that need a system built right and kept running. Nearshore from Argentina on US hours, at about half of US agency rates.',
+  builds: [
+    { title: 'Inventory & multi-location stock', text: 'Real-time stock across stores and warehouses: transfers, reservations, variants and purchasing.' },
+    { title: 'Point of sale', text: 'Fast checkout on tablets and low-end Android terminals, split payments, cash drawers and shift reports.' },
+    { title: 'Integrations', text: 'Tax and e-invoicing APIs, payment providers, e-commerce platforms and ERPs: the messy APIs other people avoid.' },
+    { title: 'Wholesale & B2B', text: 'Price lists, customer accounts and credit, order flows and online catalogs for trade customers.' },
+  ],
+  caseStudy: {
+    title: 'A multi-store retail and invoicing platform, built and run solo',
+    summary: 'Small retailers (ice cream chains, shops, distributors) ran stock on spreadsheets and invoiced in a separate tool. I designed, built and operate the SaaS that now runs their day: point of sale, stock across locations, electronic tax invoicing, wholesale, customer accounts, cash management and an online storefront.',
+    stats: [
+      { value: `${Math.floor(shopRhythm.sales / 1000)}k+`, label: `sales in ${shopRhythm.days} days` },
+      { value: String(shopRhythm.shops), label: 'shops in production' },
+      { value: `${ezCommerce.releases}`, label: 'production releases' },
+      { value: `${ezCommerce.migrations}`, label: 'database migrations shipped' },
+    ],
+    points: [
+      'Every sale can produce a legally valid electronic invoice, including when the tax authority’s service is slow or down.',
+      'Offline-capable POS and a lite mode for slow Android terminals.',
+      'I run deploys, monitoring and support with the merchants myself.',
+    ],
+    stack: ['Rust', 'TypeScript', 'SolidJS', 'PostgreSQL'],
+  },
+  steps: [
+    { title: 'Intro call (20 min, free).', text: 'You tell me what is breaking; I tell you honestly whether I am the right fit.' },
+    { title: 'Paid discovery (1 week, fixed price).', text: 'I map your workflow and data and deliver a written plan with scope, cost and timeline. It is yours to keep even if we stop there.' },
+    { title: 'Build in weekly increments.', text: 'You see working software every week, not a big reveal at the end.' },
+    { title: 'Run and support.', text: 'Optional monthly retainer for hosting, fixes and new features.' },
+  ],
+  pricing: [
+    { title: 'Hourly', price: '$45/h', text: 'For agencies and teams that need a senior engineer on overflow work. Invoiced weekly.' },
+    { title: 'Discovery', price: '$600', text: 'One-week fixed-price plan for a new system or the rescue of an existing one.' },
+    { title: 'Projects', price: 'Fixed price', text: 'Quoted after discovery. Most first projects land between $3k and $15k.' },
+  ],
+};
