@@ -1,0 +1,168 @@
+---
+import { mainQuest, workspaceSplit, crafting, sideQuests } from '../../data/profile';
+import { ezCommerce, shopRhythm } from '../../data/proof';
+import { storyRootVars, storyVars } from '../../data/story';
+import { gatherOffsets } from '../../data/figures';
+import Kinetic from '../Kinetic.astro';
+
+const SCENES = 5;
+const quests = [mainQuest, workspaceSplit, crafting, ...sideQuests];
+const [platform, guardrails] = sideQuests;
+const NAMED_CRATES = ['core', 'server', 'ez-sales', 'ez-catalog', 'ez-pricing', 'ez-cash', 'ez-mercadopago', 'ez-recom\u00admendations', 'ez-catalog-imports', 'ez-subscriptions'];
+const CRATE_COLS = 5;
+const crates = gatherOffsets(ezCommerce.crates, CRATE_COLS).map((o, i) => ({ ...o, name: NAMED_CRATES[i] ?? '' }));
+const PLATFORM_CONTEXTS = 27;
+const flow = [
+  { x: 10, y: 130, label: 'Offline POS', tone: 'var(--orange)' },
+  { x: 190, y: 130, label: 'Outbox', tone: 'var(--gold)' },
+  { x: 370, y: 40, label: 'Mercado Pago', tone: 'var(--contador)' },
+  { x: 370, y: 130, label: 'e-invoice', tone: 'var(--teal)' },
+  { x: 10, y: 240, label: 'AI assistant', tone: 'var(--cochera)' },
+];
+---
+<section id="work" class="cine" data-story style={storyRootVars(SCENES)} aria-labelledby="work-h">
+  <h2 class="sr-only" id="work-h">Selected work</h2>
+  <div class="sr-only">
+    {quests.map((q) => (
+      <article>
+        <h3>{q.title}</h3>
+        <p>{q.kind}</p>
+        <p>{q.summary}</p>
+        <ul>{q.points.map((p) => <li>{p}</li>)}</ul>
+        <p>Stack: {q.stack.join(', ')}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="story-stage">
+    <article class="scene" data-story-scene data-story-label="Main quest" data-story-enter="rise" style={storyVars(0, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Quest log · main quest</p>
+        <p class="say" aria-hidden="true"><Kinetic text="Ez-Commerce" /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">POS, invoicing and AI in <strong>{shopRhythm.shops} shops</strong>. Founder, sole engineer.</p>
+        <ul class="chips story-line" aria-hidden="true" style="--k: 3">{mainQuest.stack.map((s) => <li>{s}</li>)}</ul>
+        <a class="go story-line" style="--k: 4" href={mainQuest.link.href}>{mainQuest.link.label} →</a>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 300">
+          <path class="draw wire" pathLength="1" style="--k: 1" d="M140 155 H190" />
+          <path class="draw wire" pathLength="1" style="--k: 2" d="M320 155 C345 155 345 65 370 65" />
+          <path class="draw wire" pathLength="1" style="--k: 2" d="M320 155 H370" />
+          <path class="draw wire dash" pathLength="1" style="--k: 3" d="M75 240 V180" />
+          {flow.map((n, i) => (
+            <g class="pop" style={`--k: ${i}`}>
+              <rect x={n.x} y={n.y} width="140" height="50" rx="4" style={`fill: ${n.tone}`} />
+              <text x={n.x + 70} y={n.y + 31}>{n.label}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Crafting" data-story-enter="tilt" style={storyVars(1, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Crafting · Cargo workspace</p>
+        <p class="say" aria-hidden="true"><Kinetic text={`543k lines → ${ezCommerce.crates} crates`} /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">One monolith, split without breaking the binary.</p>
+        <ul class="chips story-line" aria-hidden="true" style="--k: 3">{workspaceSplit.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="art crates" aria-hidden="true">
+        {crates.map((c) => <span style={`--dx: ${c.dx}; --dy: ${c.dy}`}>{c.name.split('-').map((part, i) => (i ? <><wbr />-{part}</> : part))}</span>)}
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Consolidation" data-story-enter="zoom" style={storyVars(2, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Crafting · live migration</p>
+        <p class="say" aria-hidden="true"><Kinetic text="Three services + AI → one binary" /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">Cut over live, one at a time.</p>
+        <ul class="chips story-line" aria-hidden="true" style="--k: 3">{crafting.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 290">
+          {crafting.inputs.map((input, i) => (
+            <>
+              <path class="draw wire" pathLength="1" style={`--k: ${i + 1}`} d={`M150 ${35 + i * 72} C260 ${35 + i * 72} 250 145 350 145`} />
+              <g class="slide" style={`--k: ${i}`}>
+                <rect class="slot" x="10" y={10 + i * 72} width="140" height="50" rx="3" />
+                <text x="80" y={41 + i * 72}>{input}</text>
+              </g>
+            </>
+          ))}
+          <g class="pop" style="--k: 5">
+            <rect x="350" y="95" width="160" height="100" rx="4" style="fill: var(--gold)" />
+            <text x="430" y="140">{crafting.output.split(' + ')[0]}</text>
+            <text x="430" y="164">+ {crafting.output.split(' + ')[1]}</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Platform" data-story-enter="drift" style={storyVars(3, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Side quest · platform core</p>
+        <p class="say" aria-hidden="true"><Kinetic text={`${PLATFORM_CONTEXTS} bounded contexts`} /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">{platform.title}.</p>
+        <ul class="chips story-line" aria-hidden="true" style="--k: 3">{platform.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="art contexts" aria-hidden="true">
+        {Array.from({ length: PLATFORM_CONTEXTS }, (_, i) => <i style={`--k: ${(i * 7) % PLATFORM_CONTEXTS / 3}`}></i>)}
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Guardrails" data-story-enter="portal" style={storyVars(4, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Side quest · MCP &amp; guardrails</p>
+        <p class="say" aria-hidden="true"><Kinetic text="Deterministic guardrails on agent tool calls" /></p>
+        <ul class="chips story-line" aria-hidden="true" style="--k: 3">{guardrails.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 300">
+          <path class="draw wire" pathLength="1" style="--k: 1" d="M110 120 H210" />
+          <path class="draw wire ok" pathLength="1" style="--k: 2" d="M330 120 C380 120 380 60 410 60" />
+          <path class="draw wire no" pathLength="1" style="--k: 2" d="M330 120 C380 120 380 180 410 180" />
+          <path class="draw wire dash" pathLength="1" style="--k: 3" d="M60 160 V220" />
+          <g class="pop" style="--k: 0"><circle cx="60" cy="120" r="48" style="fill: var(--cochera)" /><text x="60" y="126">agent</text></g>
+          <g class="pop" style="--k: 1"><path d="M210 70 H330 V140 L270 180 L210 140 Z" style="fill: var(--blue)" /><text x="270" y="118">claude-</text><text x="270" y="138">harness</text></g>
+          <g class="pop" style="--k: 2"><rect x="410" y="35" width="100" height="50" rx="4" style="fill: var(--grass)" /><text x="460" y="66">allow ✓</text></g>
+          <g class="pop" style="--k: 3"><rect x="410" y="155" width="100" height="50" rx="4" style="fill: var(--red)" /><text x="460" y="186">deny ✗</text></g>
+          <g class="pop" style="--k: 4"><rect x="0" y="220" width="250" height="50" rx="4" style="fill: var(--teal)" /><text x="125" y="251">iron-suite · MCP memory</text></g>
+        </svg>
+      </div>
+    </article>
+
+    <div class="story-hud" aria-hidden="true"><span data-story-count></span><span class="story-bar"><i></i></span><span data-story-name></span></div>
+  </div>
+</section>
+
+<style>
+  svg text { font-family: var(--pixel); font-size: 17px; text-anchor: middle; fill: var(--ink-dark); font-weight: 700; }
+  svg rect, svg circle, svg path:not(.wire) { stroke: var(--ink); stroke-width: 3; }
+  .wire { stroke: var(--inv-muted); stroke-width: 3; }
+  .wire.dash { stroke-dasharray: 0.04 0.03; stroke-dashoffset: 0; opacity: var(--tin, 1); }
+  .wire.ok { stroke: var(--grass); }
+  .wire.no { stroke: var(--red); }
+  .slot { fill: var(--slot-bg); }
+  .slide { --c: clamp(0, var(--tin, 1) * 1.8 - var(--k) * 0.15, 1); opacity: var(--c); transform: translateX(calc((1 - var(--c)) * -60px)); }
+
+  .crates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 34rem; }
+  .crates span { --g: calc(1 - var(--tin, 1)); display: grid; place-items: center; aspect-ratio: 1.9; padding: 2px; overflow: hidden; text-align: center;
+    font-family: var(--pixel); font-size: clamp(0.6875rem, 0.8vw, 0.74rem); line-height: 1.05; color: var(--ink-dark);
+    background: var(--orange); border: 2px solid var(--ink); box-shadow: inset 3px 3px 0 oklch(100% 0 0 / 0.3);
+    transform: translate(calc(var(--dx) * var(--g) * (100% + 6px)), calc(var(--dy) * var(--g) * (100% + 6px))); }
+  .crates span:empty { background: color-mix(in oklch, var(--orange) 45%, var(--ink-dark)); }
+
+  .contexts { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .contexts i { --c: clamp(0, var(--tin, 1) * 2 - var(--k) * 0.12, 1); aspect-ratio: 1; border: 3px solid var(--ink); border-radius: 50%;
+    background: var(--contador); opacity: var(--c); transform: scale(calc(0.2 + 0.8 * var(--c))); }
+  .contexts i:nth-child(3n) { background: var(--teal); }
+  .contexts i:nth-child(4n) { background: var(--gold); }
+
+  @media (max-width: 40rem) {
+    .crates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .crates span, .contexts i { transform: none; }
+  }
+</style>

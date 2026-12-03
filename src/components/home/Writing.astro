@@ -1,0 +1,32 @@
+---
+import { posts } from '../../data/writing';
+---
+<section id="writing" aria-labelledby="writing-h">
+  <p class="tag" aria-hidden="true">Field notes</p>
+  <h2 class="h" id="writing-h">Writing</h2>
+  <ul class="notes">
+    {posts.map((p) => (
+      <li>
+        <a href={`/writing/${p.slug}/`}>
+          <img src={`/og/${p.slug}.png`} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+          <span>{p.title}</span>
+        </a>
+        <p class="sr-only">{p.description}</p>
+      </li>
+    ))}
+  </ul>
+  <p><a class="go" href="/writing/">All writing →</a></p>
+</section>
+
+<style>
+  .notes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+  .notes li { margin: 0; }
+  .notes a { display: grid; gap: 0.9rem; color: var(--ink); text-decoration: none; }
+  .notes img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--orange); transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  .notes a:hover img, .notes a:focus-visible img { translate: -3px -3px; box-shadow: 11px 11px 0 var(--orange); }
+  .notes span { font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.15; }
+  .go { display: inline-block; margin-top: 1.25rem; font-family: var(--pixel); font-weight: 700; }
+  @media (max-width: 40rem) {
+    .notes { grid-template-columns: 1fr; }
+  }
+</style>

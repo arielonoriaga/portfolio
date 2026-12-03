@@ -1,0 +1,287 @@
+---
+import { mailto, bookingUrl, person } from '../../data/profile';
+---
+
+<header class="world">
+      <div class="hud">
+        <a class="hud-name" href="#top" aria-label="Ariel Onoriaga, top of page">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="/favicon.svg#crab" /></svg>
+          <span>Ariel Onoriaga</span>
+        </a>
+        <nav class="hud-nav" aria-label="Sections">
+          <a href="#work">Work</a>
+          <a href="#record">Proof</a>
+          <a href="#open-source">Open Source</a>
+          <a href="/services/">Services</a>
+          <a href="/writing/">Writing</a>
+          <a href="/cv/">CV</a>
+        </nav>
+        <div class="hud-level" aria-label="Seven years of experience">
+          <span>LVL 7</span>
+          <span class="xp"><i></i></span>
+          <span class="hud-class">Engineer</span>
+        </div>
+        <p class="hud-status"><i aria-hidden="true"></i>Remote · Full-time &amp; contract · UTC−3</p>
+      </div>
+
+      <div class="sky" aria-hidden="true">
+        <div class="sun"><span></span></div>
+        <svg class="cloud c1" viewBox="0 0 16 6"><path d="M4 0h6v1h3v1h2v2h1v2H0V4h1V2h2V1h1z" /></svg>
+        <svg class="cloud c2" viewBox="0 0 16 6"><path d="M4 0h6v1h3v1h2v2h1v2H0V4h1V2h2V1h1z" /></svg>
+        <svg class="cloud c3" viewBox="0 0 16 6"><path d="M4 0h6v1h3v1h2v2h1v2H0V4h1V2h2V1h1z" /></svg>
+      </div>
+
+      <div class="stagewrap" id="top">
+        <div class="intro">
+          <p class="eyebrow">Player one · AI Systems, TypeScript &amp; Rust</p>
+          <h1><span>Ariel</span> <span>Onoriaga</span></h1>
+          <p class="lede">{person.role}.</p>
+          <p class="sr-only">
+            I build production AI systems and the high-reliability backends behind them — agentic
+            workflows, MCP tooling, deterministic guardrails and money-movement platforms. Seven
+            years in, shipping GLI-certified AWS systems and the Huggian Rust/TypeScript suite.
+          </p>
+          <nav class="cta" aria-label="Contact">
+            <a class="btn primary" href={bookingUrl}>Book a 30-min call</a>
+            <a class="btn" href={mailto}>Email me</a>
+            <a class="btn" href="/ariel-onoriaga-cv.pdf">CV (PDF)</a>
+          </nav>
+          <p class="links">
+            <a href={person.linkedin}>LinkedIn</a> · <a href={person.github}>GitHub</a> ·
+            <a class="door" href="/services/">Need software built for your business? Services &amp; prices →</a>
+          </p>
+        </div>
+
+        <div class="stage">
+          <svg class="constellation" viewBox="0 0 390 258" role="img" aria-label="Huggian products I built: Huggian connected to ez-commerce, ez-catalog, ez-contador, ez-rails, ez-cochera, and one open node labelled your project.">
+            <g class="links">
+              <path d="M174 48 L76 112" />
+              <path d="M174 48 L280 62" />
+              <path d="M174 48 L244 148" />
+              <path d="M76 112 L280 62" />
+              <path d="M76 112 L72 202" />
+              <path d="M76 112 L244 148" />
+              <path d="M76 112 L176 214" />
+              <path d="M72 202 L244 148" />
+              <path d="M176 214 L72 202" />
+              <path d="M176 214 L244 148" />
+              <path class="open" d="M174 48 Q338 92 336 204" />
+            </g>
+            <g class="node n0"><circle cx="174" cy="48" r="11" /><text x="174" y="26">Huggian</text></g>
+            <g class="node n1"><circle cx="76" cy="112" r="12" /><text x="58" y="88">ez-commerce</text></g>
+            <g class="node n2"><circle cx="280" cy="62" r="9" /><text x="280" y="42">ez-catalog</text></g>
+            <g class="node n3"><circle cx="72" cy="202" r="8.5" /><text x="72" y="228">ez-contador</text></g>
+            <g class="node n4"><circle cx="244" cy="148" r="9.5" /><text class="lbl-r" x="256" y="168">ez-rails</text></g>
+            <g class="node n5"><circle cx="176" cy="214" r="8.5" /><text x="176" y="240">ez-cochera</text></g>
+            <g class="node n6"><circle cx="336" cy="204" r="9.5" /><text x="336" y="232">your team?</text></g>
+          </svg>
+
+          <div class="walker">
+            <p class="bubble" aria-hidden="true"><span>hi!</span><span>cargo build ✓</span><span>tests green</span></p>
+            <svg class="crab" viewBox="0 0 260 240" role="img" aria-label="A cartoon crab walking sideways and waving">
+              <ellipse class="crab-shadow" cx="130" cy="224" rx="78" ry="9" />
+              <g class="crab-hop"><g class="crab-all">
+                <g class="legs legs-l"><path d="M82 168 Q52 176 44 208" /><path d="M94 176 Q70 190 68 214" /><path d="M108 180 Q94 196 96 216" /></g>
+                <g class="legs legs-r"><path d="M178 168 Q208 176 216 208" /><path d="M166 176 Q190 190 192 214" /><path d="M152 180 Q166 196 164 216" /></g>
+                <g class="arm arm-l">
+                  <path class="hose" d="M70 138 Q34 128 34 92" />
+                  <path class="claw-top" d="M34 92 Q10 86 12 60 Q22 40 44 46 Q38 62 34 92 Z" />
+                  <path class="claw-bot" d="M34 92 Q58 88 60 64 Q54 50 44 46 Q46 66 34 92 Z" />
+                </g>
+                <g class="arm arm-r">
+                  <path class="hose" d="M190 138 Q226 128 226 92" />
+                  <path class="claw-top" d="M226 92 Q250 86 248 60 Q238 40 216 46 Q222 62 226 92 Z" />
+                  <path class="claw-bot" d="M226 92 Q202 88 200 64 Q206 50 216 46 Q214 66 226 92 Z" />
+                </g>
+                <path class="stalk" d="M108 104 Q104 86 106 70" /><path class="stalk" d="M152 104 Q156 86 154 70" />
+                <ellipse class="shell" cx="130" cy="142" rx="68" ry="46" />
+                <path class="shine" d="M84 124 Q98 104 124 102" />
+                <g class="eye"><ellipse class="white" cx="106" cy="58" rx="17" ry="24" /><g class="look"><ellipse class="pupil" cx="108" cy="62" rx="8" ry="13" /><path class="glint" d="M108 62 L119 53 L119 65 Z" /></g></g>
+                <g class="eye"><ellipse class="white" cx="154" cy="58" rx="17" ry="24" /><g class="look"><ellipse class="pupil" cx="156" cy="62" rx="8" ry="13" /><path class="glint" d="M156 62 L167 53 L167 65 Z" /></g></g>
+                <path class="mouth" d="M100 146 Q130 182 160 146 Q130 156 100 146 Z" />
+                <path class="tongue" d="M118 162 Q130 172 142 162 Q130 158 118 162 Z" />
+                <circle class="cheek" cx="92" cy="150" r="7" /><circle class="cheek" cx="168" cy="150" r="7" />
+              </g></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="ground" aria-hidden="true"><span class="sign">work ↓</span></div>
+    </header>
+
+<style is:global>
+  .world { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(var(--sky), var(--deep) 70%, var(--void)); }
+  .hud { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.05rem; max-width: 70rem; margin: 0 auto; padding: 0.9rem 1.25rem;
+    font-family: var(--pixel); font-size: 0.9rem; }
+  .hud-name { display: flex; align-items: center; gap: 0.5rem; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.11em; text-transform: uppercase; }
+  .hud-name svg { width: 1.75rem; height: 1.75rem; }
+  .hud-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.85rem; }
+  .hud-nav a { color: var(--ink); text-decoration: none; padding: 0.1rem 0; border-bottom: 2px solid transparent; }
+  .hud-nav a:hover { color: var(--blue-deep); border-bottom-color: var(--blue); }
+  .hud-level { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; }
+  .xp { width: 4.8rem; height: 0.78rem; border: 2px solid var(--ink); background: var(--void); padding: 1px; }
+  .xp i { display: block; height: 100%; width: 78%; background: repeating-linear-gradient(90deg, var(--grass) 0 6px, var(--grass-dark) 6px 8px); }
+  .hud-class { color: var(--ink-soft); }
+  .hud-status { margin: 0; display: flex; align-items: center; gap: 0.45rem; }
+  .hud-status i { width: 0.65rem; height: 0.65rem; background: var(--grass); border: 2px solid var(--ink); }
+
+  .sky { position: absolute; inset: 0; z-index: -1; }
+  .sun { position: absolute; right: 4%; top: 3.6rem; width: 4.5rem; height: 4.5rem; }
+  .sun::before { content: ''; position: absolute; inset: -55%; background: repeating-conic-gradient(var(--sun-rays) 0 9deg, transparent 9deg 22.5deg); border-radius: 50%;
+    mask-image: radial-gradient(circle, transparent 38%, #000 40%, transparent 70%); }
+  .sun span { position: absolute; inset: 0; border-radius: 50%; background: var(--sun-fill); border: 4px solid var(--ink); }
+  .cloud { position: absolute; fill: var(--cloud); opacity: 0.92; shape-rendering: crispEdges; }
+  .c1 { width: 11rem; top: 7rem; left: -12rem; }
+  .c2 { width: 7rem; top: 14rem; left: -8rem; opacity: 0.75; }
+  .c3 { width: 15rem; top: 21rem; left: -16rem; opacity: 0.6; }
+
+  .stagewrap { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); gap: 2rem; align-items: end; max-width: 70rem; margin: 0 auto;
+    padding: clamp(1.5rem, 4.5vw, 3.25rem) 1.25rem 0; min-height: clamp(31rem, 76vh, 45rem); }
+  .intro { padding-bottom: clamp(3rem, 5.5vw, 4.2rem); }
+  .eyebrow { font-size: 1.05rem; color: var(--blue-deep); margin-bottom: 0.65rem; }
+  h1 { font-family: var(--title); font-weight: 400; font-size: clamp(3rem, 9vw, 6.25rem); line-height: 0.98; color: var(--red);
+    -webkit-text-stroke: 2px var(--ink-dark); paint-order: stroke fill; text-shadow: 3px 3px 0 var(--ink-dark), 7px 7px 0 var(--gold), 9px 9px 0 var(--ink-dark); }
+  h1 span { display: inline-block; }
+  h1 span:nth-child(2) { rotate: -1.5deg; }
+  .lede { font-family: var(--display); font-weight: 700; font-size: clamp(1.28rem, 2.4vw, 1.7rem); line-height: 1.24; max-width: 34rem; margin-top: 1.35rem; letter-spacing: -0.01em; }
+  .links { margin: 1rem 0 0; font-size: 1rem; color: var(--ink-soft); max-width: 34rem; }
+  .links a { font-weight: 700; }
+  .links .door { display: inline-block; margin-top: 0.35rem; }
+
+  .stage { position: relative; z-index: 2; align-self: stretch; min-height: 31rem; }
+  .constellation { position: absolute; right: 0; top: 0; width: min(100%, 26rem); overflow: visible; }
+  .links path { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 320; stroke-dashoffset: 0; opacity: 0.55; }
+  .links .open { stroke-dasharray: 5 6; stroke: var(--blue-deep); opacity: 0.85; }
+  .node circle { stroke: var(--ink); stroke-width: 3; }
+  .node text { font-family: var(--pixel); font-size: 13px; text-anchor: middle; fill: var(--ink); }
+  .node .lbl-r { text-anchor: start; }
+  .n0 circle { fill: var(--huggian); }
+  .n1 circle { fill: var(--orange); }
+  .n2 circle { fill: var(--teal); }
+  .n3 circle { fill: var(--contador); }
+  .n4 circle { fill: var(--rails); }
+  .n5 circle { fill: var(--cochera); }
+  .n6 circle { fill: var(--void); stroke-dasharray: 4 4; }
+  .n6 text { fill: var(--blue-deep); }
+  .node { transform-box: fill-box; transform-origin: center; }
+
+  .walker { position: absolute; bottom: -6px; left: 0; width: clamp(12.5rem, 26vw, 19rem); }
+  .crab { display: block; width: 100%; overflow: visible; cursor: grab; }
+  .crab * { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .crab-shadow { fill: oklch(24% 0.045 255 / 0.2); stroke: none; }
+  .legs path, .hose, .stalk { fill: none; stroke-width: 8; }
+  .shell, .claw-top, .claw-bot { fill: var(--red); }
+  .shine { fill: none; stroke: oklch(85% 0.08 28); stroke-width: 5; }
+  .white { fill: #fff; stroke-width: 5; }
+  .pupil { fill: var(--ink); stroke: none; }
+  .glint { fill: #fff; stroke: none; }
+  .mouth { fill: var(--ink); }
+  .tongue, .cheek { fill: oklch(76% 0.12 25); stroke: none; }
+  .crab-hop, .crab-all, .legs, .arm, .eye, .claw-top, .crab-shadow, .look { transform-box: fill-box; }
+  .crab-all, .crab-hop { transform-origin: 50% 100%; }
+  .arm-l { transform-origin: 100% 100%; } .arm-r { transform-origin: 0% 100%; }
+  .arm-l .claw-top { transform-origin: 80% 100%; } .arm-r .claw-top { transform-origin: 20% 100%; }
+  .eye { transform-origin: 50% 100%; }
+  .legs-l { transform-origin: 100% 0%; } .legs-r { transform-origin: 0% 0%; }
+  .crab-shadow { transform-origin: 50% 50%; }
+  .bubble { position: absolute; left: 62%; bottom: 82%; margin: 0; font-family: var(--pixel); font-size: 1rem; white-space: nowrap; }
+  .bubble span { position: absolute; left: 0; bottom: 0; background: var(--surface); color: var(--ink); border: 3px solid var(--ink); padding: 0.2rem 0.6rem; box-shadow: 3px 3px 0 var(--ink); opacity: 0; }
+  .bubble span:first-child { opacity: 1; }
+
+  .ground { position: relative; z-index: 1; height: calc(var(--px) * 22); border-top: var(--px) solid var(--ink);
+    background:
+      repeating-linear-gradient(90deg, var(--grass-dark) 0 var(--px), transparent var(--px) calc(var(--px) * 5), var(--grass-dark) calc(var(--px) * 5) calc(var(--px) * 7), transparent calc(var(--px) * 7) calc(var(--px) * 11)) 0 calc(var(--px) * 4) / auto var(--px) no-repeat,
+      linear-gradient(var(--grass) 0 calc(var(--px) * 4), transparent 0),
+      radial-gradient(var(--dirt-dark) calc(var(--px) * 0.9), transparent calc(var(--px) * 1)) 0 calc(var(--px) * 7) / calc(var(--px) * 9) calc(var(--px) * 7),
+      radial-gradient(oklch(70% 0.02 250) calc(var(--px) * 0.8), transparent calc(var(--px) * 0.9)) calc(var(--px) * 4) calc(var(--px) * 10) / calc(var(--px) * 17) calc(var(--px) * 9),
+      var(--dirt); }
+  .sign { position: absolute; left: max(1.25rem, calc(50% - 33.75rem)); bottom: 100%; font-family: var(--pixel); font-size: 0.95rem; background: var(--gold); color: var(--ink-dark); border: 3px solid var(--ink);
+    padding: 0.1rem 0.55rem; translate: 0 -0.75rem; }
+  .sign::after { content: ''; position: absolute; left: 50%; top: 100%; width: 4px; height: 0.95rem; background: var(--ink); translate: -50% 0; }
+
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sun::before { animation: spin 60s linear infinite; }
+    .c1 { animation: drift 70s linear infinite; }
+    .c2 { animation: drift 95s linear -30s infinite; }
+    .c3 { animation: drift 120s linear -70s infinite; }
+    .xp i { animation: fill 1.6s var(--ease) 0.4s both; }
+    .hud-status i { animation: blink 1.4s steps(2) infinite; }
+    h1 span { animation: pop 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+    h1 span:nth-child(2) { animation-delay: 0.12s; }
+    .eyebrow, .lede, .intro .cta { animation: rise 0.6s var(--ease) both; }
+    .lede { animation-delay: 0.25s; } .intro .cta { animation-delay: 0.45s; }
+    .links path { animation: draw 1.4s var(--ease) 0.5s both; }
+    .links .open { animation: march 1.2s linear infinite; }
+    .node { animation: twinkle 3.2s ease-in-out infinite; }
+    .n1 { animation-delay: -0.6s; } .n2 { animation-delay: -1.1s; } .n3 { animation-delay: -1.7s; } .n4 { animation-delay: -2.2s; } .n5 { animation-delay: -2.7s; } .n6 { animation-delay: -1.4s; }
+    .walker { animation: walk 16s linear infinite; }
+    .crab-all { animation: bob 0.5s steps(4) infinite; }
+    .crab-hop { animation: hop 16s linear infinite; }
+    .crab-shadow { animation: shadow 16s linear infinite; }
+    .legs-l { animation: stepl 0.5s steps(2) infinite; }
+    .legs-r { animation: stepr 0.5s steps(2) infinite; }
+    .arm-l { animation: wave 16s steps(1) infinite; }
+    .arm-r { animation: sway 1.6s steps(6) infinite; }
+    .arm-r .claw-top { animation: snap 1.6s steps(2) infinite; }
+    .arm-l .claw-top { animation: snap 2.3s steps(2) -0.7s infinite; }
+    .eye { animation: blinkeye 4.2s steps(1) infinite; }
+    .look { animation: look 16s steps(1) infinite; }
+    .bubble span { animation: say 16s steps(1) infinite; opacity: 0; }
+    .bubble span:nth-child(2) { animation-name: say2; }
+    .bubble span:nth-child(3) { animation-name: say3; }
+    .crab:hover .crab-all { animation: hoverhop 0.75s cubic-bezier(0.3, 0, 0.4, 1) infinite; }
+    .crab:hover .arm-l { animation: cheer 0.25s steps(2) infinite; }
+    .crab:hover .arm-r { animation: cheer 0.25s steps(2) -0.12s infinite; }
+    .sign { animation: signbob 1.8s steps(2) infinite; }
+  }
+
+
+  @keyframes spin { to { rotate: 360deg; } }
+  @keyframes drift { to { translate: calc(100vw + 20rem) 0; } }
+  @keyframes fill { from { width: 0; } }
+  @keyframes blink { 50% { opacity: 0.3; } }
+  @keyframes pop { 0% { opacity: 0; scale: 0.5; rotate: -8deg; } 100% { opacity: 1; scale: 1; } }
+  @keyframes rise { 0% { opacity: 0; translate: 0 1.2rem; } 100% { opacity: 1; translate: 0 0; } }
+  @keyframes draw { from { stroke-dashoffset: 320; } }
+  @keyframes march { to { stroke-dashoffset: -22; } }
+  @keyframes twinkle { 50% { scale: 1.1; } }
+  @keyframes walk { 0% { left: 0; } 38% { left: calc(100% - clamp(12.5rem, 26vw, 19rem)); } 50% { left: calc(100% - clamp(12.5rem, 26vw, 19rem)); } 88% { left: 0; } 100% { left: 0; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(5px) scale(1.04, 0.95); } }
+  @keyframes hop { 0%, 90%, 100% { transform: translateY(0) scale(1, 1); } 91.5% { transform: translateY(6px) scale(1.12, 0.84); } 94% { transform: translateY(-70px) scale(0.94, 1.08); } 96.5% { transform: translateY(0) scale(1.1, 0.88); } 98% { transform: translateY(-18px); } }
+  @keyframes shadow { 0%, 90%, 96.5%, 100% { transform: scaleX(1); opacity: 1; } 94% { transform: scaleX(0.55); opacity: 0.5; } }
+  @keyframes stepl { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  @keyframes stepr { 0%, 100% { transform: rotate(8deg); } 50% { transform: rotate(-6deg); } }
+  @keyframes wave { 0%, 38%, 50%, 100% { transform: rotate(-6deg); } 40%, 44%, 48% { transform: rotate(22deg); } 42%, 46% { transform: rotate(-14deg); } }
+  @keyframes sway { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-8deg); } }
+  @keyframes snap { 0%, 60%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-26deg); } }
+  @keyframes blinkeye { 0%, 92%, 100% { transform: scaleY(1); } 94%, 97% { transform: scaleY(0.12); } }
+  @keyframes look { 0%, 100% { transform: translateX(3px); } 38% { transform: translateX(0); } 50% { transform: translateX(-6px); } 88% { transform: translateX(0); } }
+  @keyframes say { 0%, 37%, 51%, 100% { opacity: 0; } 38%, 50% { opacity: 1; } }
+  @keyframes say2 { 0%, 9%, 26%, 100% { opacity: 0; } 10%, 25% { opacity: 1; } }
+  @keyframes say3 { 0%, 61%, 78%, 100% { opacity: 0; } 62%, 77% { opacity: 1; } }
+  @keyframes hoverhop { 0%, 100% { transform: translateY(0) scale(1, 1); } 18% { transform: translateY(8px) scale(1.14, 0.82); } 50% { transform: translateY(-80px) scale(0.93, 1.1); } 82% { transform: translateY(0) scale(1.1, 0.88); } 91% { transform: translateY(-14px) scale(1, 1); } }
+  @keyframes cheer { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(14deg); } }
+  @keyframes signbob { 50% { translate: 0 -1rem; } }
+
+
+  @media (max-width: 64rem) {
+    .hud-level { margin-left: 0; }
+  }
+  @media (max-width: 56rem) {
+    .stagewrap { grid-template-columns: 1fr; min-height: 0; gap: 0.75rem; }
+    .intro { padding-bottom: 0.5rem; }
+    .stage { min-height: 0; padding-bottom: clamp(12.5rem, 44vw, 16rem); }
+    .constellation { position: static; display: block; width: min(100%, 24rem); margin: 0 auto 0.25rem; }
+    .walker { width: clamp(11rem, 42vw, 14.5rem); }
+    @keyframes walk { 0% { left: 0; } 38%, 50% { left: calc(100% - clamp(11rem, 42vw, 14.5rem)); } 88%, 100% { left: 0; } }
+  }
+  @media (max-width: 40rem) {
+    .hud-status, .hud-level { display: none; }
+    .sun { width: 3.2rem; height: 3.2rem; right: 1rem; top: 0.9rem; }
+    .hud { padding-right: 5rem; gap: 0.45rem 0.9rem; }
+    .constellation { width: min(100%, 21.5rem); }
+    h1 { -webkit-text-stroke-width: 1.5px; text-shadow: 2px 2px 0 var(--ink-dark), 5px 5px 0 var(--gold), 6px 6px 0 var(--ink-dark); }
+  }
+</style>

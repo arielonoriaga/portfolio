@@ -1,0 +1,58 @@
+---
+import { openSource } from '../../data/profile';
+import { storyRootVars } from '../../data/story';
+
+const TAGLINES: Record<string, string> = {
+  'iron-suite': 'Rust stdio MCP memory hub',
+  'claude-harness': 'Rust AI agent safety guardrail',
+  'entropy-hunter': 'CI code-health gate',
+  lazyfetch: '7-crate Rust workspace on crates.io',
+};
+const TONES = ['var(--teal)', 'var(--contador)', 'var(--gold)', 'var(--orange)'];
+const steps = openSource.length - 1;
+---
+<section id="open-source" class="cine oss" data-story data-story-beats={steps} style={storyRootVars(openSource.length)} aria-labelledby="oss-h">
+  <div class="story-stage">
+    <div class="oss-head">
+      <p class="tag" aria-hidden="true">Open-source drops</p>
+      <h2 class="say" id="oss-h">Code you can read</h2>
+      <p class="sr-only">Most of my product code is private. These are the projects you can read.</p>
+    </div>
+    <ul class="rail">
+      {openSource.map((o, i) => (
+        <li data-story-step style={`--tone: ${TONES[i % TONES.length]}`}>
+          <a href={o.href}>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <strong>{o.name}</strong>
+            <span class="line">{TAGLINES[o.name] ?? o.lang}</span>
+            <span class="lang">{o.lang}</span>
+            <span class="sr-only">{o.what}</span>
+            <span class="arrow" aria-hidden="true">GitHub →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .oss .story-stage { display: grid; align-content: center; gap: 2rem; padding-block: clamp(3.5rem, 9vw, 6rem); }
+  .oss-head { padding-inline: max(1.25rem, calc((100vw - 70rem) / 2 + 1.25rem)); }
+  .oss-head .say { margin: 0; }
+  .rail { list-style: none; margin: 0; padding: 0 max(1.25rem, calc((100vw - 70rem) / 2 + 1.25rem)); display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
+  .rail li { margin: 0; }
+  .rail a { position: relative; display: grid; gap: 0.6rem; align-content: start; min-height: 100%; padding: clamp(1.25rem, 3vw, 2.2rem); color: var(--void); text-decoration: none;
+    background: oklch(100% 0 0 / 0.05); border: 3px solid var(--tone); box-shadow: 8px 8px 0 var(--tone); overflow: hidden; }
+  .rail a:hover, .rail a:focus-visible { background: oklch(100% 0 0 / 0.1); }
+  .num { font-family: var(--title); font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.85; color: var(--tone); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+  .rail strong { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.6vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+  .line { font-family: var(--display); font-weight: 700; font-size: clamp(1.05rem, 1.6vw, 1.35rem); color: var(--inv-muted); }
+  .oss .lang { color: var(--inv-muted); }
+  .arrow { font-family: var(--pixel); color: var(--gold); }
+
+  :root[data-story-mode='scrub'] .oss .story-stage { padding-block: 0; overflow: clip; }
+  :root[data-story-mode='scrub'] .rail { display: flex; width: max-content; gap: 4vw; padding-inline: 18vw;
+    transform: translate3d(calc(var(--story-progress, 0) * -1 * (var(--story-n) - 1) * 52vw), 0, 0); }
+  :root[data-story-mode='scrub'] .rail li { width: 48vw; }
+  :root[data-story-mode='scrub'] .rail a { min-height: 50svh; align-content: end; }
+</style>

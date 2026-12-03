@@ -1,0 +1,30 @@
+---
+import { email, mailto, bookingUrl, person } from '../../data/profile';
+
+const MODES = ['Full-time remote', 'Senior contract', 'Fixed-price projects', 'US hours · UTC−3'];
+---
+<section id="contact" class="coop" aria-labelledby="contact-h">
+  <div>
+    <p class="tag" aria-hidden="true">Player two wanted</p>
+    <h2 id="contact-h">Hiring, or need something built?</h2>
+    <p class="sr-only">Book a call or send a short note about your team, the hard problem on your roadmap, and your timeline. Full-time remote, senior contract or fixed-price projects on US hours (UTC−3).</p>
+    <ul class="modes" aria-hidden="true">{MODES.map((m) => <li>{m}</li>)}</ul>
+    <p class="cta">
+      <a class="btn primary" href={bookingUrl}>Book a 30-min call</a>
+      <a class="btn" href={mailto}>{email}</a>
+      <a class="btn" href={person.linkedin}>LinkedIn</a>
+      <a class="btn" href="/ariel-onoriaga-cv.pdf">CV (PDF)</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .coop { margin: clamp(3rem, 7vw, 5rem) 0 0; padding: 0; }
+  .coop > div { background: var(--inv-bg); color: var(--inv-fg); padding: clamp(2rem, 6vw, 4.5rem); border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--blue); }
+  .coop .tag { background: var(--gold); color: var(--ink-dark); margin-bottom: 1.2rem; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 0.98; letter-spacing: -0.03em; max-width: 48rem; margin-bottom: 1.4rem; }
+  .modes { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; padding: 0; }
+  .modes li { margin: 0; font-family: var(--pixel); padding: 0.15rem 0.6rem; border: 2px solid var(--gold); color: var(--gold); }
+  .coop .btn { border-color: var(--inv-fg); box-shadow: 4px 4px 0 var(--gold); }
+  .coop .btn:hover { box-shadow: 6px 6px 0 var(--gold); }
+</style>

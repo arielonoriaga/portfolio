@@ -1,0 +1,60 @@
+---
+import { huggianModules } from '../../data/profile';
+import { orbit } from '../../data/figures';
+
+const ASPECT = 1.45;
+const SPREAD = 0.8;
+const nodes = huggianModules.map((m, i) => {
+  const { x, y } = orbit(i, huggianModules.length);
+  return { ...m, x: 50 + (x - 50) * SPREAD, y: 50 + (y - 50) * SPREAD };
+});
+const products = huggianModules.filter((m) => m.slug !== 'herramientas').length;
+---
+<section id="huggian" class="mods" aria-labelledby="huggian-h">
+  <p class="tag" aria-hidden="true">Product ecosystem</p>
+  <h2 class="h" id="huggian-h">Huggian: {products} products, one shared rail</h2>
+  <p class="sr-only">Five connected products plus a browser-only tools hub, sharing identity, billing and tax rails on huggian.com.</p>
+  <div class="orbit" data-beats-play='[{"dur":0.9},{"dur":0.9}]'>
+    <svg class="spokes" viewBox={`0 0 ${100 * ASPECT} 100`} aria-hidden="true">
+      {nodes.map((n, i) => <line pathLength="1" x1={50 * ASPECT} y1="50" x2={(50 + (n.x - 50) * 0.62) * ASPECT} y2={50 + (n.y - 50) * 0.62} style={`--k: ${i * 0.3}`} />)}
+    </svg>
+    <a class="hub" href="https://huggian.com">huggian.com</a>
+    <ul>
+      {nodes.map((m, i) => (
+        <li style={`--x: ${m.x}%; --y: ${m.y}%; --tone: ${m.hex}; --k: ${i}`}>
+          <a href={m.href}><i aria-hidden="true"></i><strong>{m.name}</strong><span>{m.kind}</span></a>
+          <div class="sr-only"><p>{m.summary}</p><p>Built: {m.built}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .orbit { position: relative; width: min(100%, 44rem); aspect-ratio: 1.45; margin: 3rem auto 2rem; }
+  .spokes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .spokes line { stroke: var(--ink-soft); stroke-width: 0.6; stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, var(--b0, 1) * 1.6 - var(--k) * 0.2, 1)); }
+  .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 1.4rem 1.6rem; border-radius: 50%; font-family: var(--title); font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+    color: var(--void); background: var(--huggian); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); text-decoration: none; }
+  .orbit ul { list-style: none; margin: 0; padding: 0; }
+  .orbit li { --c: clamp(0, var(--b1, 1) * 1.8 - var(--k) * 0.15, 1); position: absolute; left: var(--x); top: var(--y); margin: 0;
+    translate: -50% -50%; opacity: var(--c); scale: calc(0.5 + 0.5 * var(--c)); }
+  .orbit li a { display: grid; justify-items: center; gap: 0.15rem; text-decoration: none; color: var(--ink); text-align: center; }
+  .orbit i { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--tone); border: 4px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: scale 0.2s var(--ease); }
+  .orbit a:hover i, .orbit a:focus-visible i { scale: 1.15; }
+  .orbit strong { font-family: var(--display); font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+  .orbit li span { font-family: var(--pixel); font-size: 0.85rem; color: var(--ink-soft); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit li { scale: none; }
+  }
+  @media (max-width: 40rem) {
+    .orbit { aspect-ratio: auto; margin-top: 1.5rem; }
+    .orbit strong { font-size: 0.95rem; white-space: normal; }
+    .orbit li span { white-space: normal; }
+    .spokes { display: none; }
+    .hub { position: static; translate: none; display: block; width: fit-content; margin: 0 auto 1.5rem; border-radius: 999px; }
+    .orbit ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 0.75rem; }
+    .orbit li { position: static; translate: none; }
+  }
+</style>

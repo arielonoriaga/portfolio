@@ -1,0 +1,156 @@
+---
+import { experience, skills } from '../../data/profile';
+import { storyRootVars, storyVars } from '../../data/story';
+import { splitList } from '../../data/figures';
+import Kinetic from '../Kinetic.astro';
+
+const [founder, gaming, lead, freelance] = experience;
+const SCENES = 1 + experience.length;
+const PROVIDERS = ['Anthropic', 'OpenAI', 'Google', 'Groq'];
+const AWS = splitList(skills.find(([k]) => k.startsWith('Cloud'))?.[1] ?? '')[0]?.replace(/^AWS \(|\)$/g, '').split(', ') ?? [];
+const LADDER = ['Trainee', 'Frontend Developer', 'Team Lead'];
+const TEAM = 7;
+const LIGHTHOUSE = { from: 52, to: 98 };
+const HOSTING_CUT = 90;
+const roleName = (role: string) => role.split(', ')[0];
+const roleWhere = (role: string) => role.split(', ').slice(1).join(', ');
+---
+<section id="experience" class="cine" data-story style={storyRootVars(SCENES)} aria-labelledby="experience-h">
+  <h2 class="sr-only" id="experience-h">How I work and experience</h2>
+  <div class="sr-only">
+    <h3>How I work</h3>
+    <p>I’m most useful where AI agents meet production state and mistakes cost money: deterministic tool-call guardrails, MCP memory, idempotent payments and multi-tenant backends that survive retries.</p>
+    <p>I build AI-native with strict verification gates — the same architecture, review and test discipline I use to ship autonomous workflows safely to paying users.</p>
+    <h3>Experience</h3>
+    <ol>
+      {experience.map((e) => (
+        <li>
+          <h4>{e.role}</h4>
+          <p>{e.status} · {e.when}</p>
+          <ul>{e.points.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="story-stage">
+    <article id="about" class="scene" data-story-scene data-story-label="How I work" data-story-enter="zoom" style={storyVars(0, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">How I play</p>
+        <p class="say" aria-hidden="true"><Kinetic text="Where AI agents meet production state" /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 3">…and mistakes cost money.</p>
+      </div>
+      <div class="art venn" aria-hidden="true">
+        <div class="rings"><span class="ring a"></span><span class="ring b"></span><span class="mid">me</span></div>
+        <p class="lbls"><span>AI agents</span><span>production state</span></p>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label={founder.when} data-story-enter="rise" style={storyVars(1, SCENES)}>
+      <div>
+        <p class="when" aria-hidden="true"><span class="status active">{founder.status}</span>{founder.when}</p>
+        <p class="say" aria-hidden="true"><Kinetic text={roleName(founder.role)} /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">{roleWhere(founder.role)} · multi-model LLM workflows</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 300">
+          {PROVIDERS.map((p, i) => (
+            <>
+              <path class="draw wire" pathLength="1" style={`--k: ${i}`} d={`M150 ${40 + i * 72} C260 ${40 + i * 72} 270 150 360 150`} />
+              <g class="pop" style={`--k: ${i}`}><rect x="10" y={15 + i * 72} width="140" height="50" rx="25" /><text x="80" y={46 + i * 72}>{p}</text></g>
+            </>
+          ))}
+          <g class="pop" style="--k: 5"><circle cx="430" cy="150" r="76" style="fill: var(--orange)" /><text x="430" y="144">Ez-Commerce</text><text x="430" y="168">AI</text></g>
+        </svg>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label={gaming.when} data-story-enter="wipe" style={storyVars(2, SCENES)}>
+      <div>
+        <p class="when" aria-hidden="true"><span class="status active">{gaming.status}</span>{gaming.when}</p>
+        <p class="say" aria-hidden="true"><Kinetic text="RNG that passed GLI certification" /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">{roleName(gaming.role)} · real-money gaming on AWS</p>
+      </div>
+      <div class="art aws" aria-hidden="true">
+        <svg class="shield pop" viewBox="0 0 8 8" style="--k: 0"><use href="#i-shield" /></svg>
+        <ul>{AWS.map((s, i) => <li class="pop" style={`--k: ${(i + 2) / 1.5}`}>{s}</li>)}</ul>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label={lead.when} data-story-enter="tilt" style={storyVars(3, SCENES)}>
+      <div>
+        <p class="when" aria-hidden="true"><span class="status">{lead.status}</span>{lead.when}</p>
+        <p class="say" aria-hidden="true"><Kinetic text={`Trainee to lead of ${TEAM}, under two years`} /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">{roleWhere(lead.role)} · Vue, Laravel, TypeScript</p>
+      </div>
+      <div class="art ladder" aria-hidden="true">
+        <ol>{LADDER.map((step, i) => <li class="pop" style={`--k: ${i * 2}; --i: ${i}`}>{step}</li>)}</ol>
+        <p class="team">{Array.from({ length: TEAM }, (_, i) => <svg class="pop" viewBox="0 0 20 28" style={`--k: ${2 + i * 0.5}`}><circle cx="10" cy="7" r="6" /><path d="M1 27 C1 17 19 17 19 27 Z" /></svg>)}</p>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label={freelance.when} data-story-enter="slam" style={storyVars(4, SCENES)}>
+      <div>
+        <p class="when" aria-hidden="true"><span class="status">{freelance.status}</span>{freelance.when} · {roleName(freelance.role)}</p>
+        <p class="say" aria-hidden="true"><Kinetic text="WordPress to static" /></p>
+        <p class="role story-line" aria-hidden="true" style="--k: 2">Hosting cost −{HOSTING_CUT}%. Lighthouse {LIGHTHOUSE.from} → {LIGHTHOUSE.to}.</p>
+      </div>
+      <div class="art gauge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle class="track" cx="100" cy="100" r="80" pathLength="100" />
+          <circle class="fill" cx="100" cy="100" r="80" pathLength="100" style={`--from: ${LIGHTHOUSE.from}; --to: ${LIGHTHOUSE.to}`} />
+        </svg>
+        <p class="score"><span>Lighthouse</span><span class="big tick" style={`--from: ${LIGHTHOUSE.from}; --to: ${LIGHTHOUSE.to}`}></span></p>
+        <p class="cost"><span>Hosting cost −{HOSTING_CUT}%</span><b><i style={`--cut: ${HOSTING_CUT}`}></i></b></p>
+      </div>
+    </article>
+
+    <div class="story-hud" aria-hidden="true"><span data-story-count></span><span class="story-bar"><i></i></span><span data-story-name></span></div>
+  </div>
+</section>
+
+<style>
+  svg text { font-family: var(--pixel); font-size: 18px; text-anchor: middle; fill: var(--ink-dark); font-weight: 700; }
+  svg rect, svg circle { stroke: var(--ink); stroke-width: 3; fill: var(--void); }
+  .wire { stroke: var(--inv-muted); stroke-width: 3; }
+
+  .venn { max-width: 34rem; }
+  .rings { position: relative; aspect-ratio: 1.75; }
+  .ring { --c: clamp(0, var(--tin, 1) * 1.6, 1); position: absolute; top: 0; width: 57%; aspect-ratio: 1; border-radius: 50%; }
+  .ring.a { left: 0; background: oklch(60% 0.19 28 / 0.55); border: 4px solid var(--red); translate: calc((1 - var(--c)) * -40%) 0; }
+  .ring.b { right: 0; background: oklch(50% 0.2 235 / 0.55); border: 4px solid var(--blue); translate: calc((1 - var(--c)) * 40%) 0; }
+  .lbls { display: flex; justify-content: space-between; gap: 1rem; margin: 1rem 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 1.8vw, 1.4rem); }
+  .lbls span:first-child { color: oklch(78% 0.12 28); }
+  .lbls span:last-child { color: oklch(78% 0.1 235); text-align: right; }
+  .mid { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-family: var(--title); font-size: clamp(1.4rem, 2.6vw, 2.2rem); color: var(--gold);
+    -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; opacity: clamp(0, var(--tin, 1) * 2 - 1, 1); }
+
+  .aws { display: grid; grid-template-columns: 7rem 1fr; gap: 1.5rem; align-items: center; }
+  .shield { width: 7rem; height: 7rem; shape-rendering: crispEdges; filter: drop-shadow(6px 6px 0 var(--ink)); }
+  .aws ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .aws li { margin: 0; padding: 0.55rem 0.7rem; font-family: var(--pixel); font-size: 1rem; background: oklch(100% 0 0 / 0.08); border: 2px solid var(--gold); }
+
+  .ladder ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.6rem; }
+  .ladder li { margin: 0; display: grid; align-content: end; height: calc(5rem + var(--i) * 4rem); padding: 0.6rem; font-family: var(--pixel); font-weight: 700; color: var(--ink-dark);
+    background: var(--grass); border: 3px solid var(--ink); box-shadow: inset 4px 4px 0 oklch(100% 0 0 / 0.3); transform-origin: 50% 100%; }
+  .ladder li:last-child { background: var(--gold); }
+  .team { display: flex; gap: 0.6rem; margin: 1.2rem 0 0; }
+  .team svg { width: 2.2rem; height: auto; }
+  .team circle, .team path { fill: var(--void); stroke: var(--ink); stroke-width: 1.5; }
+
+  .gauge { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; align-items: center; gap: 1.5rem; container-type: inline-size; }
+  .gauge svg { transform: rotate(-90deg); }
+  .score { display: grid; margin: 0; font-family: var(--pixel); color: var(--inv-muted); }
+  .gauge circle { fill: none; stroke-width: 16; }
+  .gauge .track { stroke: oklch(100% 0 0 / 0.1); }
+  .gauge .fill { stroke: var(--grass); stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--from) - (var(--to) - var(--from)) * var(--tin, 1)); stroke-linecap: round; }
+  .gauge .big { margin: 0; }
+  .cost { grid-column: 1 / -1; display: grid; gap: 0.4rem; margin: 0; font-family: var(--pixel); color: var(--inv-muted); }
+  .cost b { display: block; background: oklch(100% 0 0 / 0.1); }
+  .cost i { display: block; height: 1.4rem; background: var(--red); width: calc(100% - var(--cut) * 1% * var(--tin, 1)); min-width: 10%; border: 2px solid var(--ink); }
+
+  @media (max-width: 40rem) {
+    .gauge, .aws { grid-template-columns: 1fr; }
+    .gauge svg { max-width: 10rem; }
+  }
+</style>

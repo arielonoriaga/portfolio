@@ -1,0 +1,21 @@
+---
+import { kineticWords } from '../data/story';
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const words = kineticWords(text);
+const total = words.reduce((n, w) => n + w.length, 0);
+---
+
+<span class:list={['kinetic', className]} style={`--cn: ${total}`}>
+  <span class="sr-only">{text}</span>
+  <span aria-hidden="true">
+    {words.map((word, w) => (
+      <><span class="kinetic-word">{word.map((c) => <span class="kinetic-char" style={`--ci: ${c.index}`}>{c.char}</span>)}</span>{w < words.length - 1 && ' '}</>
+    ))}
+  </span>
+</span>

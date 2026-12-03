@@ -1,164 +1,150 @@
 ---
-// "Stats screen": the shipping record as real charts. All figures come from src/data/proof.ts.
 import { contributions, ezCommerce, shopRhythm, workspaceSplitBench } from '../data/proof';
+import { achievements } from '../data/profile';
+import { storyRootVars, storyVars } from '../data/story';
+import { dotGrid, percentOf, speedupValue } from '../data/figures';
+import Kinetic from './Kinetic.astro';
 
 const nf = new Intl.NumberFormat('en-US');
+const SCENES = 4;
 const CELL = 11;
 const GAP = 3;
 const weeks = contributions.weeks;
-const max = Math.max(...weeks.flat());
-// Five steps, like a contribution graph: 0, then quartiles of the busiest day.
-const level = (n: number) => (n === 0 ? 0 : n < max * 0.08 ? 1 : n < max * 0.2 ? 2 : n < max * 0.45 ? 3 : 4);
-const W = weeks.length * (CELL + GAP);
-const H = 7 * (CELL + GAP);
-// Label a week with its month when the month changes (weeks start on Sunday; the first
-// column may begin before \`from\`, exactly as GitHub's own calendar does).
-const start = new Date(`${contributions.from}T12:00:00Z`);
-start.setUTCDate(start.getUTCDate() - start.getUTCDay());
-const MONTH_LABELS = weeks.flatMap((_, x) => {
-  const d = new Date(start.getTime() + x * 7 * 86400000);
-  const prev = new Date(d.getTime() - 7 * 86400000);
-  return x > 0 && d.getUTCMonth() !== prev.getUTCMonth() && x < weeks.length - 2
-    ? [{ x, m: d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }) }]
-    : [];
-});
+const calMax = Math.max(...weeks.flat());
+const level = (n: number) => (n === 0 ? 0 : n < calMax * 0.08 ? 1 : n < calMax * 0.2 ? 2 : n < calMax * 0.45 ? 3 : 4);
+const calW = weeks.length * (CELL + GAP);
+const calH = 7 * (CELL + GAP);
 
 const heat = shopRhythm.perMilleByIsoWeekdayFrom8To23h;
 const heatMax = Math.max(...heat.flat());
 const DOW = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const benchMax = Math.max(...workspaceSplitBench.scenarios.map((s) => s.beforeSec));
+
+const releases = dotGrid(ezCommerce.releases);
+const migrations = dotGrid(ezCommerce.migrations, 3);
+const dots = [
+  { grid: releases, label: `${nf.format(ezCommerce.releases)} releases`, tone: 'var(--gold)' },
+  { grid: migrations, label: `${nf.format(ezCommerce.migrations)} migrations`, tone: 'var(--teal)' },
+];
+
+const bench = workspaceSplitBench.scenarios;
+const benchMax = Math.max(...bench.map((s) => s.beforeSec));
+const best = bench.reduce((a, b) => (speedupValue(b.speedup) > speedupValue(a.speedup) ? b : a));
 const sec = (n: number) => `${n.toFixed(2)}s`;
 ---
-<section id="record" class="record" aria-labelledby="record-h">
-  <p class="tag" aria-hidden="true">Stats screen</p>
-  <h2 class="h" id="record-h">Shipping record</h2>
+<section id="record" class="cine why" data-story data-morph="pixel" style={storyRootVars(SCENES)} aria-labelledby="record-h">
+  <h2 class="sr-only" id="record-h">Shipping record</h2>
+  <div class="sr-only">
+    <h3>Highlights</h3>
+    <ul>{achievements.map((a) => <li>{a.title}: {a.text}</li>)}</ul>
+    <p>{nf.format(shopRhythm.sales)} real sales over {shopRhythm.days} days (to {shopRhythm.asOf}), across {shopRhythm.shops} shops on Ez-Commerce, busiest from 7 to 10 pm, especially Friday and Saturday. Anonymous totals: no shop or customer is identifiable.</p>
+    <p>{nf.format(contributions.total)} AI-augmented GitHub contributions ({contributions.from} to {contributions.to}) across {contributions.activeDays} active days (work and personal private repositories combined) — small, review-gated increments under CI.</p>
+    <p>Ez-Commerce in production since March 2026: {nf.format(ezCommerce.releases)} releases, {nf.format(ezCommerce.migrations)} database migrations, {nf.format(ezCommerce.commits60d)} commits in the last 60 days. {ezCommerce.crates}-crate Cargo workspace across {ezCommerce.contexts} bounded contexts (snapshot {ezCommerce.asOf}). Small, frequent releases are how one engineer keeps a live product safe to change.</p>
+    <p>Ez-Commerce Rust workspace split, 1 crate to {workspaceSplitBench.crates} crates (now {ezCommerce.crates}). 1-line body-edit incremental rebuilds on the same laptop (median of 5 alternating pairs, {workspaceSplitBench.asOf}), commit {workspaceSplitBench.commit}:</p>
+    <ul>{bench.map((s) => <li>{s.label}: {sec(s.beforeSec)} to {sec(s.afterSec)} ({s.speedup} faster)</li>)}</ul>
+  </div>
 
-  <figure class="panel cal">
-    <div class="cal-scroll">
-      <svg viewBox={`0 0 ${W} ${H + 18}`} role="img"
-        aria-label={`GitHub contributions from ${contributions.from} to ${contributions.to}, work and personal accounts combined: ${nf.format(contributions.total)} contributions on ${contributions.activeDays} days.`}>
-        {MONTH_LABELS.map(({ x, m }) => <text class="mlabel" x={x * (CELL + GAP)} y="9">{m}</text>)}
-        {weeks.map((w, x) => (
-          <g class="col" style={`--x:${x}`}>
-            {w.map((n, y) => <rect x={x * (CELL + GAP)} y={18 + y * (CELL + GAP)} width={CELL} height={CELL} rx="2" class={`l${level(n)}`} />)}
-          </g>
-        ))}
-      </svg>
-    </div>
-    <figcaption>
-      <strong>{nf.format(contributions.total)}</strong> AI-augmented GitHub contributions ({contributions.from} to {contributions.to}) across
-      {' '}{contributions.activeDays} active days (work and personal private repositories combined) — small, review-gated increments under CI.
-    </figcaption>
-  </figure>
-
-  <div class="duo">
-    <figure class="panel nums">
-      <p class="kind">Ez-Commerce in production, since March 2026</p>
-      <dl>
-        <div><dt>Releases</dt><dd>{nf.format(ezCommerce.releases)}</dd></div>
-        <div><dt>Database migrations</dt><dd>{nf.format(ezCommerce.migrations)}</dd></div>
-        <div><dt>Commits, last 60 days</dt><dd>{nf.format(ezCommerce.commits60d)}</dd></div>
-      </dl>
-      <figcaption>
-        {ezCommerce.crates}-crate Cargo workspace across {ezCommerce.contexts} bounded contexts (snapshot {ezCommerce.asOf}).
-        Small, frequent releases are how one engineer keeps a live product safe to change.
-      </figcaption>
-    </figure>
-
-    <figure class="panel rhythm">
-      <p class="kind">When the shops on Ez-Commerce sell</p>
-      <div class="hgrid" role="img"
-        aria-label={`Heat map of ${nf.format(shopRhythm.sales)} sales by weekday and hour: busiest from 7 to 10 pm, especially Friday and Saturday.`}>
+  <div class="story-stage">
+    <article class="scene" data-story-scene data-story-label="Sales" data-story-enter="slam" style={storyVars(0, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Stats screen</p>
+        <p class="big" aria-hidden="true" data-morph-target={nf.format(shopRhythm.sales)}><span class="tick k" style={`--to: ${shopRhythm.sales}`}></span></p>
+        <p class="say" aria-hidden="true"><Kinetic text={`real sales, ${shopRhythm.days} days, ${shopRhythm.shops} shops`} /></p>
+      </div>
+      <div class="art heat" aria-hidden="true">
         {heat.map((row, d) => (
           <>
             <span class="dl">{DOW[d]}</span>
-            {row.map((v) => <i style={`--v:${(v / heatMax).toFixed(2)}`}></i>)}
+            {row.map((v, h) => <i style={`--v: ${(v / heatMax).toFixed(2)}; --h: ${h}`}></i>)}
           </>
         ))}
         <span></span>
         {Array.from({ length: 16 }, (_, h) => <span class="hl">{h % 4 === 0 ? `${8 + h}h` : ''}</span>)}
       </div>
-      <figcaption>
-        {nf.format(shopRhythm.sales)} real sales over {shopRhythm.days} days (to {shopRhythm.asOf}), across {shopRhythm.shops} shops. Anonymous totals: no shop or customer is identifiable.
-      </figcaption>
-    </figure>
-  </div>
+    </article>
 
-  <figure class="panel bench-panel">
-    <p class="kind">Ez-Commerce Rust workspace split · 1 crate → {workspaceSplitBench.crates} crates (now {ezCommerce.crates})</p>
-    <ul class="bchart" aria-label={`Incremental build time reduction after splitting Ez-Commerce into a ${workspaceSplitBench.crates}-crate Cargo workspace`}>
-      {workspaceSplitBench.scenarios.map((s) => (
-        <li>
-          <div class="bhead">
+    <article class="scene" data-story-scene data-story-label="Contributions" data-story-enter="drift" style={storyVars(1, SCENES)}>
+      <div>
+        <p class="big" aria-hidden="true" data-morph-target={nf.format(contributions.total)}><span class="tick k" style={`--to: ${contributions.total}`}></span></p>
+        <p class="say" aria-hidden="true"><Kinetic text="contributions in one year" /></p>
+        <p class="role" aria-hidden="true">{contributions.activeDays} active days, work and personal combined.</p>
+      </div>
+      <div class="art cal" aria-hidden="true">
+        <svg viewBox={`0 0 ${calW} ${calH}`}>
+          {weeks.map((w, x) => (
+            <g class="col" style={`--x: ${x / weeks.length}`}>
+              {w.map((n, y) => <rect x={x * (CELL + GAP)} y={y * (CELL + GAP)} width={CELL} height={CELL} rx="2" class={`l${level(n)}`} />)}
+            </g>
+          ))}
+        </svg>
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Releases" data-story-enter="zoom" style={storyVars(2, SCENES)}>
+      <div>
+        <p class="big" aria-hidden="true" data-morph-target={nf.format(ezCommerce.releases)}><span class="tick" style={`--to: ${ezCommerce.releases}`}></span></p>
+        <p class="say" aria-hidden="true"><Kinetic text="releases since March 2026" /></p>
+        <p class="role" aria-hidden="true">One dot, one release. Then one per migration.</p>
+      </div>
+      <div class="art dots" aria-hidden="true">
+        {dots.map(({ grid, label, tone }) => (
+          <figure style={`--cols: ${grid.cols}; --dot: ${tone}`}>
+            <span class="field" style={`--rows: ${grid.fullRows}`}></span>
+            {grid.rest > 0 && <span class="field" style={`--rows: 1; --part: ${grid.rest}`}></span>}
+            <figcaption>{label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </article>
+
+    <article class="scene" data-story-scene data-story-label="Builds" data-story-enter="wipe" style={storyVars(3, SCENES)}>
+      <div>
+        <p class="tag" aria-hidden="true">Best of {bench.length} rebuild scenarios</p>
+        <p class="big" aria-hidden="true" data-morph-target={best.speedup}>{best.speedup}</p>
+        <p class="say" aria-hidden="true"><Kinetic text="faster incremental Rust rebuilds" /></p>
+        <p class="role" aria-hidden="true">One crate → {workspaceSplitBench.crates} crates.</p>
+      </div>
+      <ul class="art bars" aria-hidden="true">
+        {bench.map((s) => (
+          <li style={`--before: ${percentOf(s.beforeSec, benchMax)}; --after: ${percentOf(s.afterSec, benchMax)}`}>
             <span class="blabel">{s.label}</span>
-            <span class="bval"><strong>{sec(s.beforeSec)} → {sec(s.afterSec)}</strong> <em>{s.speedup}</em></span>
-          </div>
-          <div class="btracks" aria-hidden="true">
-            <span class="bar before" style={`--w:${((s.beforeSec / benchMax) * 100).toFixed(1)}%`}></span>
-            <span class="bar after" style={`--w:${((s.afterSec / benchMax) * 100).toFixed(1)}%`}></span>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <figcaption>
-      1-line body-edit incremental rebuilds on the same laptop (median of 5 alternating pairs, {workspaceSplitBench.asOf}): single crate vs {workspaceSplitBench.crates}-crate split (commit {workspaceSplitBench.commit}; now {ezCommerce.crates} crates with ez-subscriptions).
-    </figcaption>
-  </figure>
+            <span class="track"><i></i></span>
+            <span class="bval">{sec(s.beforeSec)} → <strong>{sec(s.afterSec)}</strong></span>
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    <div class="story-hud" aria-hidden="true"><span data-story-count></span><span class="story-bar"><i></i></span><span data-story-name></span></div>
+  </div>
 </section>
 
 <style>
-  .record .panel { margin: 0; border: 3px solid var(--ink); background: var(--surface); box-shadow: 6px 6px 0 var(--ink); padding: clamp(1rem, 2.6vw, 1.5rem); }
-  .record figcaption { margin-top: 0.9rem; color: var(--ink-soft); font-size: 0.97rem; line-height: 1.5; }
-  .record figcaption strong { color: var(--ink); font-family: var(--display); font-weight: 800; }
+  .heat { display: grid; grid-template-columns: 2.4rem repeat(16, minmax(0, 1fr)); gap: 4px; align-items: center; }
+  .heat i { --c: clamp(0, var(--tin, 1) * 2.2 - var(--h) / 16, 1); aspect-ratio: 1; border-radius: 3px;
+    background: color-mix(in oklch, var(--orange) calc(var(--v) * 100%), oklch(100% 0 0 / 0.08)); opacity: var(--c); transform: scale(calc(0.3 + 0.7 * var(--c))); }
+  .dl, .hl { font-family: var(--pixel); font-size: 0.75rem; color: var(--inv-muted); line-height: 1; white-space: nowrap; }
 
-  .cal-scroll { overflow-x: auto; direction: rtl; }
-  .cal-scroll svg { direction: ltr; }
-  .cal svg { display: block; width: 100%; min-width: 640px; height: auto; }
-  .mlabel { font-family: var(--pixel); font-size: 9px; fill: var(--ink-soft); }
-  .cal rect { stroke: var(--cal-stroke); stroke-width: 1; }
-  .l0 { fill: var(--cal-0); }
+  .cal rect { stroke: oklch(0% 0 0 / 0.25); }
+  .cal .col { --c: clamp(0, var(--tin, 1) * 1.7 - var(--x) * 0.7, 1); opacity: var(--c); transform: translateY(calc((1 - var(--c)) * 18px)); }
+  .l0 { fill: oklch(100% 0 0 / 0.07); }
   .l1 { fill: var(--cal-1); }
   .l2 { fill: var(--cal-2); }
   .l3 { fill: var(--cal-3); }
-  .l4 { fill: var(--cal-4); }
+  .l4 { fill: var(--gold); }
 
-  .duo { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.75rem; margin-top: 1.75rem; align-items: start; }
-  .record .kind { margin: 0 0 0.9rem; }
-  .nums dl { margin: 0; display: grid; gap: 0.9rem; }
-  .nums dl div { display: grid; gap: 0.1rem; padding-bottom: 0.75rem; border-bottom: 2px dashed var(--rule); }
-  .nums dt { font-family: var(--pixel); font-size: 0.95rem; color: var(--ink-soft); }
-  .nums dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.2vw, 2.8rem); line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
-  .nums dl div:first-child dd { color: var(--orange); }
+  .dots { display: grid; gap: 1.6rem; container-type: inline-size; }
+  .dots figure { --step: min(10px, calc(100cqw / var(--cols))); margin: 0; }
+  .field { display: block; height: calc(var(--rows) * var(--step)); width: calc(var(--part, var(--cols)) * var(--step));
+    background: radial-gradient(circle closest-side, var(--dot) 72%, transparent 80%) 0 0 / var(--step) var(--step);
+    clip-path: inset(0 calc((1 - var(--tin, 1)) * 100%) 0 0); }
+  .dots figcaption { margin-top: 0.5rem; font-family: var(--pixel); font-size: 1rem; color: var(--inv-muted); }
 
-  .hgrid { display: grid; grid-template-columns: 2.4rem repeat(16, minmax(0, 1fr)); gap: 3px; align-items: center; }
-  .hgrid i { aspect-ratio: 1.15; border-radius: 2px; background: color-mix(in oklch, var(--orange) calc(var(--v) * 100%), var(--heat-base)); }
-  .dl, .hl { font-family: var(--pixel); font-size: 0.75rem; color: var(--ink-soft); line-height: 1; }
-  .hl { white-space: nowrap; overflow: visible; }
-
-  .bench-panel { margin-top: 1.75rem; }
-  .bchart { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
-  .bchart li { margin: 0; display: grid; gap: 0.35rem; }
-  .bhead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-  .blabel { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
-  .bval { font-family: var(--pixel); font-size: 0.95rem; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 0.45rem; }
-  .bval strong { font-weight: 700; color: var(--ink); }
-  .bval em { font-style: normal; padding: 0.05rem 0.4rem; border: 2px solid var(--ink); background: var(--grass); color: var(--ink-dark); font-size: 0.85rem; line-height: 1.2; }
-  .btracks { display: grid; gap: 4px; }
-  .bar { display: block; height: 9px; width: var(--w); border: 2px solid var(--ink); border-radius: 1px; }
-  .bar.before { background: var(--slot-bg); }
-  .bar.after { background: var(--teal); }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .cal .col { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% entry 60%; }
-      .nums dd { animation: pop linear both; animation-timeline: view(); animation-range: entry 20% entry 70%; }
-    }
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.85); } }
-
-  @media (max-width: 56rem) {
-    .duo { grid-template-columns: 1fr; }
-    .bchart { grid-template-columns: 1fr; }
-  }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .bars li { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
+  .blabel { font-weight: 700; }
+  .bval { font-family: var(--pixel); color: var(--inv-muted); }
+  .bval strong { color: var(--teal); }
+  .track { grid-column: 1 / -1; position: relative; height: 1.1rem; background: oklch(100% 0 0 / 0.08);
+    background-image: linear-gradient(90deg, oklch(100% 0 0 / 0.22) 0 calc(var(--before) * 1%), transparent 0); }
+  .track i { position: absolute; inset: 0 auto 0 0; width: calc((var(--before) - (var(--before) - var(--after)) * var(--tin, 1)) * 1%); background: var(--teal); border-right: 3px solid var(--void); }
 </style>

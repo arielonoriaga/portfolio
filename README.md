@@ -1,6 +1,6 @@
 # portfolio
 
-Personal site of Ariel Onoriaga, senior Rust / TypeScript engineer. Static Astro site (home, CV, writing, llms.txt) with no client-side JavaScript.
+Personal site of Ariel Onoriaga, senior Rust / TypeScript engineer. Static Astro site (home, CV, writing, llms.txt) with a small progressive-enhancement script for the scroll story; every page reads fully without JavaScript.
 
 ```bash
 bun install
