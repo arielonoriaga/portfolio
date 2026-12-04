@@ -17,6 +17,7 @@ export const GET: APIRoute = () => {
     '## Contact',
     `- Email: ${email}`,
     `- Website: ${site}/`,
+    `- Freelance Sprints & Retainers: ${site}/freelance/`,
     `- CV: ${site}/cv/ (PDF: ${site}/ariel-onoriaga-cv.pdf)`,
     `- GitHub: ${person.github}`,
     `- LinkedIn: ${person.linkedin}`,

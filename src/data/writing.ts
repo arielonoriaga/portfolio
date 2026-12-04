@@ -1,6 +1,27 @@
 // The write-ups, newest first. Each entry has a matching Markdown file in src/pages/writing/.
 export const posts = [
   {
+    slug: 'deterministic-guardrails-for-ai-coding-agents-rust',
+    title: 'Deterministic guardrails for AI coding agents: intercepting tool calls in Rust',
+    description:
+      'Why prompt instructions degrade over long agent sessions, and how a small Rust boundary intercepts tool calls, enforces safety policy, and pairs with CI entropy gates in production.',
+    date: '2026-12-04',
+  },
+  {
+    slug: 'local-first-mcp-memory-sqlite-fts5',
+    title: 'Local-first MCP memory with SQLite FTS5: why we skipped vector databases',
+    description:
+      'How a zero-cloud SQLite FTS5 MCP server gives coding agents fast, deterministic, byte-budgeted memory across Claude Code, Codex, and Antigravity — without embedding drift or hosted infra.',
+    date: '2026-12-04',
+  },
+  {
+    slug: 'splitting-a-543k-line-rust-monolith-into-30-crates',
+    title: 'Splitting a 543k-line Rust monolith into 30 Cargo crates (5x–8.7x faster builds)',
+    description:
+      'Measured incremental compile-time benchmarks and architectural lessons from splitting a production 543k-line Rust/Axum/PostgreSQL SaaS monolith into a 30-crate Cargo workspace.',
+    date: '2026-12-04',
+  },
+  {
     slug: 'payments-that-survive-retries',
     title: 'Payments that survive retries: idempotency keys, guarded transitions and an outbox in Rust',
     description:
