@@ -1,0 +1,340 @@
+---
+import { site, person, freelanceEmail, bookingUrl } from '../data/profile';
+import { localWebOffers, estimateLocalRevenueLeak } from '../data/local-web';
+
+const title = 'Sub-Second Websites & 24/7 AI Lead Rescue for Local Businesses — Huggian';
+const description =
+  'Hand-coded sub-second Astro website upgrades (95–100 PageSpeed) + instant booking & 60-second missed-call text-back for US MedSpas, Roofing, HVAC, Dental & Home Services. Live in 5 days for $1,500 flat or $0 down.';
+const initialLeak = estimateLocalRevenueLeak({
+  loadSeconds: 4.8,
+  avgJobValueUsd: 900,
+  monthlyCallsAndVisits: 450,
+});
+const previewMailto =
+  `mailto:${freelanceEmail}?subject=${encodeURIComponent('Free Live Staging Preview Request')}` +
+  `&body=${encodeURIComponent('Business name & city:\n\nCurrent website URL:\n\nTop service you want more bookings for:\n')}`;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: localWebOffers.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <link rel="canonical" href={`${site}/local-web/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${site}/local-web/`} />
+    <meta property="og:image" content={`${site}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home" href="/"><img src="/favicon.svg" alt="" width="30" height="30" /><span>Huggian Web · US</span></a>
+      <nav>
+        <a href="#grader">Speed Grader</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#proof">Live Previews</a>
+        <a href="/freelance/">AI/Backend Sprints</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="badges">
+        <span class="tag">MedSpas · Roofing · HVAC · Dental · Home Services</span>
+        <span class="avail">● Live in 5 days · Approve staging preview before you pay</span>
+      </div>
+      <h1>Sub-second websites and 24/7 AI lead rescue for local service businesses—live in 5 days.</h1>
+      <p class="dek">
+        Stop losing 1 in 3 inbound callers to slow mobile pages and unanswered phones. We rebuild your site in hand-coded Astro (95–100 Google PageSpeed), wire instant booking and 60-second missed-call text-back, and let you test your live staging preview on your own phone before paying.
+      </p>
+      <p class="cta">
+        <a class="btn primary" href={previewMailto}>Get Your Free Live Preview &amp; 3-Point Scorecard</a>
+        <a class="btn" href="#pricing">See Transparent Pricing ($1,500 Flat or $0 Down)</a>
+        <a class="btn ghost" href="#grader">Estimate Lost Leads ↓</a>
+      </p>
+
+      <section id="proof">
+        <p class="kicker">Real shipped speed, not static PDF mockups</p>
+        <h2>Verified before-and-after benchmarks &amp; live Astro previews</h2>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill pill-hot">Shipped Client Result</span>
+            <h3>Mudanzas Margarit</h3>
+            <p class="metric">3.5s → 0.8s load · 52 → 98 PageSpeed</p>
+            <p>Same business and copy, rebuilt cleanly: annual hosting &amp; site cost dropped from <strong>$2,700/yr to $300/yr</strong>.</p>
+            <p class="more"><a href="https://mudanzasmargarit.com" target="_blank" rel="noopener">Inspect mudanzasmargarit.com →</a></p>
+          </article>
+          <article class="card">
+            <span class="pill">MedSpa Live Demo · Tampa, FL</span>
+            <h3>9.0 KB Astro vs. 2,706 KB WP</h3>
+            <p class="metric">99.6% lighter HTML payload</p>
+            <p>Above-the-fold treatment booking, transparent pricing &amp; instant mobile rendering with zero WordPress bloat.</p>
+            <p class="more"><a href="/demos/perfectly-bare-tampa/">Open live MedSpa preview →</a></p>
+          </article>
+          <article class="card">
+            <span class="pill">Roofing Live Demo · Austin, TX</span>
+            <h3>8.4 KB Astro vs. 316 KB WP</h3>
+            <p class="metric">Zero placeholder traps · Instant quote</p>
+            <p>Built for storm &amp; replacement inquiries with tap-to-call thumb buttons, LocalBusiness schema, and sub-second loads.</p>
+            <p class="more"><a href="/demos/prosperity-roofing-austin/">Open live Roofing preview →</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="compare">
+        <p class="kicker">Why owners leave legacy agencies &amp; annual SaaS lock-ins</p>
+        <h2>Own your site. Cancel monthly add-ons anytime.</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Legacy Agencies (Scorpion / Townsquare)</th>
+                <th>Reputation SaaS (Podium / Broadly)</th>
+                <th>Our 5-Day Sub-Second Stack</th>
+              </tr>
+            </thead>
+            <tbody>
+              {localWebOffers.comparison.map(([feat, agency, saas, ours]) => (
+                <tr>
+                  <th scope="row">{feat}</th>
+                  <td>{agency}</td>
+                  <td>{saas}</td>
+                  <td class="win">{ours}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="grader">
+        <p class="kicker">Interactive 3-input diagnostic · No signup required</p>
+        <h2>Local Site Speed &amp; Lost-Lead Grader</h2>
+        <div class="grader-layout">
+          <div class="card grader-inputs">
+            <label>
+              <span>Current mobile load time (seconds): <strong id="lbl-load">4.8s</strong></span>
+              <input id="in-load" type="range" min="1.0" max="10.0" step="0.2" value="4.8" />
+            </label>
+            <label>
+              <span>Average job / treatment value (USD)</span>
+              <input id="in-job" type="number" min="50" max="50000" step="50" value="900" />
+            </label>
+            <label>
+              <span>Monthly website visitors + inbound calls</span>
+              <input id="in-vol" type="number" min="20" max="50000" step="25" value="450" />
+            </label>
+          </div>
+          <div class="card grader-out" aria-live="polite">
+            <span class="pill pill-hot">Instant Estimate</span>
+            <p class="leak-label">Estimated revenue leaked per month:</p>
+            <p id="out-monthly" class="leak-num">${initialLeak.monthlyRevenueLeakedUsd.toLocaleString('en-US')}/mo</p>
+            <p class="leak-sub">
+              ~<strong id="out-annual">${initialLeak.annualRevenueLeakedUsd.toLocaleString('en-US')}/yr</strong> ·
+              ~<strong id="out-leads">{initialLeak.missedLeadsPerMonth} missed leads/mo</strong> (+<span id="out-bounce">{initialLeak.extraBounceRate}</span>% speed bounce)
+            </p>
+            <p class="payback">Estimated payback on a $1,500 flat Astro upgrade: <strong id="out-payback">{initialLeak.paybackDaysOnFlatBuild} days</strong>.</p>
+            <a id="grader-cta" class="btn primary small" href={previewMailto}>Request Free Live Preview &amp; Loom Audit →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <p class="kicker">Transparent front-end options</p>
+        <h2>Step 1: Launch your sub-second website in 5 days</h2>
+        <div class="grid-2">
+          {localWebOffers.frontEnd.map((p) => (
+            <article class:list={['card', { featured: p.featured }]}>
+              <span class:list={['pill', { 'pill-hot': p.featured }]}>{p.tag}</span>
+              <h3>{p.title}</h3>
+              <p class="price">{p.price}</p>
+              <p class="price-note">{p.sub}</p>
+              <ul class="deliverables">
+                {p.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+              <a class:list={['btn', 'small', { primary: p.featured }]} href={previewMailto}>Get Free Staging Preview →</a>
+            </article>
+          ))}
+        </div>
+
+        <p class="kicker mrr-kicker">Step 2 (Optional) · Month-to-month lead capture &amp; local SEO</p>
+        <h2>Add 24/7 AI lead rescue &amp; review velocity whenever you want</h2>
+        <div class="grid-3">
+          {localWebOffers.mrrTiers.map((t) => (
+            <article class:list={['card', { featured: t.featured }]}>
+              <span class:list={['pill', { 'pill-hot': t.featured }]}>{t.tag}</span>
+              <h3>{t.title}</h3>
+              <p class="price">{t.price}</p>
+              <p class="price-note">{t.sub}</p>
+              <ul class="deliverables">
+                {t.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+              <a class:list={['btn', 'small', { primary: t.featured }]} href={bookingUrl} target="_blank" rel="noopener">Book 15-Min Walkthrough →</a>
+            </article>
+          ))}
+        </div>
+
+        <div class="guarantee-box">
+          <p class="kicker">Three plain-English guarantees (no fine-print traps)</p>
+          <div class="grid-3">
+            {localWebOffers.guarantees.map((g) => (
+              <div>
+                <strong>{g.title}</strong>
+                <p>{g.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <p class="kicker">Straight answers</p>
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          {localWebOffers.faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="coop">
+        <h2>Want to see your business running at 98/100 PageSpeed on your own phone?</h2>
+        <p>Send your website URL and city. We send back a real live Astro homepage preview and a 90-second walkthrough — zero commitment.</p>
+        <p class="cta">
+          <a class="btn primary" href={previewMailto}>Request Free Live Preview →</a>
+          <a class="btn" href={bookingUrl} target="_blank" rel="noopener">Book a 15-Min Call</a>
+        </p>
+      </section>
+    </main>
+
+    <script is:inline define:vars={{ freelanceEmail }}>
+      const inLoad = document.getElementById('in-load');
+      const inJob = document.getElementById('in-job');
+      const inVol = document.getElementById('in-vol');
+      const lblLoad = document.getElementById('lbl-load');
+      const outMonthly = document.getElementById('out-monthly');
+      const outAnnual = document.getElementById('out-annual');
+      const outLeads = document.getElementById('out-leads');
+      const outBounce = document.getElementById('out-bounce');
+      const outPayback = document.getElementById('out-payback');
+      const graderCta = document.getElementById('grader-cta');
+
+      function update() {
+        const load = Math.max(0.5, Math.min(15, parseFloat(inLoad.value) || 4.8));
+        const avgJob = Math.max(50, parseFloat(inJob.value) || 900);
+        const volume = Math.max(20, parseFloat(inVol.value) || 450);
+        lblLoad.textContent = `${load.toFixed(1)}s`;
+        const excess = Math.max(0, load - 0.8);
+        const extraBounce = Math.min(0.45, excess * 0.085);
+        const missed = Math.max(1, Math.round(volume * 0.035 * extraBounce * 1.6));
+        const monthly = Math.round(missed * avgJob * 0.35);
+        const annual = monthly * 12;
+        const payback = monthly > 0 ? Math.max(1, Math.round((1500 / monthly) * 30)) : 30;
+
+        outMonthly.textContent = `$${monthly.toLocaleString('en-US')}/mo`;
+        outAnnual.textContent = `$${annual.toLocaleString('en-US')}/yr`;
+        outLeads.textContent = `${missed} missed leads/mo`;
+        outBounce.textContent = (extraBounce * 100).toFixed(1);
+        outPayback.textContent = `${payback} days`;
+        const body = `Hi Ariel,\n\nI ran the Local Site Speed Grader (${load.toFixed(1)}s mobile load, $${avgJob} avg job, ${volume} monthly visits/calls -> ~$${monthly.toLocaleString('en-US')}/mo leaked).\n\nBusiness name & city:\nCurrent website URL:\n`;
+        graderCta.href = `mailto:${freelanceEmail}?subject=${encodeURIComponent('Free Live Staging Preview & 90s Loom Audit')}&body=${encodeURIComponent(body)}`;
+      }
+
+      [inLoad, inJob, inVol].forEach((el) => el.addEventListener('input', update));
+      update();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(:root) { --void: oklch(98% 0.006 240); --deep: oklch(95.5% 0.012 240); --ink: oklch(24% 0.045 255); --ink-soft: oklch(42% 0.04 250); --blue: oklch(50% 0.2 235); --blue-deep: oklch(40% 0.18 240); --gold: oklch(80% 0.15 85); --orange: oklch(68% 0.17 50); --green: oklch(52% 0.16 150); }
+  :global(body) { margin: 0; background: var(--void); color: var(--ink); font-family: 'Figtree', -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 1.05rem; line-height: 1.58; }
+  :global(*, *::before, *::after) { box-sizing: border-box; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 66rem; margin: 0 auto; padding: 1rem 1.25rem; border-bottom: 3px solid var(--ink); flex-wrap: wrap; }
+  .home { display: flex; align-items: center; gap: 0.55rem; color: var(--ink); text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; }
+  nav { display: flex; gap: 1.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 66rem; margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) 1.25rem 4rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin: 0 0 1.1rem; }
+  .tag { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; color: var(--void); background: var(--ink); padding: 0.4rem 0.65rem; }
+  .avail { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--green); font-weight: 700; }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.85rem, 4.3vw, 2.9rem); line-height: 1.07; letter-spacing: -0.03em; margin: 0 0 1rem; max-width: 54rem; text-wrap: balance; }
+  .dek { font-size: 1.15rem; color: var(--ink-soft); max-width: 48rem; margin: 0 0 1.65rem; padding-left: 1rem; border-left: 6px solid var(--orange); }
+  h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.38rem, 3vw, 1.9rem); line-height: 1.14; margin: 0 0 1rem; }
+  h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.12rem; margin: 0 0 0.4rem; }
+  section { padding: 2.4rem 0 0.5rem; margin-top: 2.3rem; border-top: 3px solid var(--ink); }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: var(--blue-deep); margin: 0 0 0.45rem; }
+  .mrr-kicker { margin-top: 2.4rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.85rem; margin: 0; }
+  .btn { display: inline-block; padding: 0.65rem 1.1rem; border: 3px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 4px 4px 0 var(--gold); }
+  .btn.ghost { background: var(--deep); box-shadow: none; }
+  .btn.small { padding: 0.55rem 0.9rem; font-size: 0.94rem; text-align: center; margin-top: auto; }
+  .grid-2 { display: grid; gap: 1.15rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+  .grid-3 { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .card { display: flex; flex-direction: column; background: #fff; border: 3px solid var(--ink); padding: 1.2rem 1.25rem; box-shadow: 5px 5px 0 var(--ink); }
+  .card.featured { border-color: var(--blue); box-shadow: 6px 6px 0 var(--gold); }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+  .pill { align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; text-transform: uppercase; font-weight: 700; background: var(--deep); color: var(--ink); padding: 0.24rem 0.5rem; margin-bottom: 0.55rem; }
+  .pill-hot { background: var(--gold); }
+  .metric { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--blue-deep) !important; margin-bottom: 0.45rem !important; }
+  .price { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem; color: var(--ink) !important; margin: 0.1rem 0 0.2rem !important; line-height: 1.05; }
+  .price-note { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--blue-deep) !important; font-weight: 600; margin: 0 0 0.75rem !important; }
+  .deliverables { padding-left: 1.15rem; margin: 0 0 1.2rem; font-size: 0.94rem; }
+  .deliverables li { margin-bottom: 0.42rem; }
+  .more { margin-top: 0.85rem !important; }
+  .more a { color: var(--blue-deep); font-weight: 700; text-decoration: none; }
+  .more a:hover { text-decoration: underline; }
+  .table-wrap { overflow-x: auto; border: 3px solid var(--ink); background: #fff; box-shadow: 5px 5px 0 var(--ink); }
+  table { width: 100%; border-collapse: collapse; min-width: 38rem; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 0.85rem 0.95rem; border-bottom: 1px solid oklch(85% 0.015 245); vertical-align: top; }
+  thead th { background: var(--ink); color: var(--void); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; text-transform: uppercase; }
+  tbody th { font-weight: 700; color: var(--ink); }
+  .win { background: oklch(95% 0.04 150); color: var(--ink); font-weight: 700; }
+  .grader-layout { display: grid; gap: 1.15rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+  .grader-inputs { gap: 1rem; }
+  .grader-inputs label { display: grid; gap: 0.35rem; font-weight: 600; font-size: 0.95rem; }
+  .grader-inputs input[type='number'] { font: inherit; padding: 0.55rem 0.7rem; border: 2px solid var(--ink); background: var(--void); }
+  .grader-inputs input[type='range'] { width: 100%; accent-color: var(--blue); }
+  .leak-label { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; }
+  .leak-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.5rem; color: var(--blue-deep) !important; line-height: 1.05; margin: 0.25rem 0 0.45rem !important; }
+  .leak-sub { margin-bottom: 0.75rem !important; }
+  .payback { background: var(--deep); border-left: 5px solid var(--gold); padding: 0.6rem 0.8rem; margin-bottom: 1.1rem !important; color: var(--ink) !important; }
+  .guarantee-box { margin-top: 1.8rem; background: var(--deep); border: 3px solid var(--ink); border-left: 8px solid var(--blue); padding: 1.3rem 1.4rem; }
+  .guarantee-box p { margin: 0.3rem 0 0; font-size: 0.94rem; color: var(--ink-soft); }
+  .faq-list { max-width: 52rem; }
+  .faq-list details { border-bottom: 2px solid var(--ink); padding: 0.85rem 0; }
+  .faq-list details:first-child { border-top: 2px solid var(--ink); }
+  .faq-list summary { cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.04rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; font-family: 'JetBrains Mono', monospace; color: var(--blue); }
+  .faq-list details[open] summary::after { content: '−'; }
+  .faq-list details p { margin: 0.65rem 0 0; color: var(--ink-soft); font-size: 0.97rem; }
+  .coop { background: var(--ink); color: var(--void); padding: clamp(1.5rem, 4vw, 2.3rem); border: 0; box-shadow: 8px 8px 0 var(--blue); }
+  .coop h2 { color: var(--void); }
+  .coop .btn { border-color: var(--void); }
+</style>

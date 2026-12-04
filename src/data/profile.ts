@@ -302,74 +302,146 @@ export const services = {
 export const freelanceEmail = 'onoriagaariel+jobs@gmail.com';
 
 export const freelanceMailto =
-  `mailto:${freelanceEmail}?subject=${encodeURIComponent('Freelance sprint inquiry: [your company]')}` +
-  `&body=${encodeURIComponent("What you are building (AI / backend / payments):\n\nWhat needs fixing or shipping first:\n\nTarget timeline:\n")}`;
+  `mailto:${freelanceEmail}?subject=${encodeURIComponent('Free Written Technical Opinion: [your system]')}` +
+  `&body=${encodeURIComponent("1. Stack & system (e.g., Rust/Postgres billing API or TypeScript MCP server):\n\n2. What is breaking or needs to ship:\n\n3. Target timeline:\n")}`;
 
 export const freelance = {
-  headline: 'Ship production AI agents and bulletproof backends in 5-day fixed-price sprints.',
-  dek: 'For US & global startups that need senior AI, Rust, Go, or TypeScript engineering shipped this week — without a 6-week hiring loop or agency markup. Argentina (UTC−3), full US business-hours overlap.',
+  headline: 'Production AI agents, MCP servers, and payment backends—hardened in five days.',
+  dek: 'Stop shipping demos that break under real traffic, duplicate Stripe charges, or leak tenant permissions. I work directly inside your repository in Rust, TypeScript, and Postgres to turn fragile AI and billing pipelines into deterministic, test-verified systems.',
+  painCards: [
+    {
+      title: 'Unchecked Agent Write Actions',
+      text: 'Your MCP server or agent works in a prompt playground, but lacks per-tenant OAuth 2.1 / JWT forwarding, destructive-action confirmation gates, and immutable audit logs.',
+    },
+    {
+      title: 'Webhook Retries & Ledger Drift',
+      text: 'Out-of-order Stripe or payment webhooks, missing idempotency locks, and non-transactional side effects create double charges, ghost orders, and Friday-night reconciliation nightmares.',
+    },
+    {
+      title: 'Zero Regression Signal',
+      text: 'Every prompt tweak or SDK bump quietly breaks real user flows because there is no golden eval dataset or webhook replay harness gating CI before deploy.',
+    },
+  ],
   sprints: [
     {
-      tag: '5-Day Fixed Sprint',
-      title: 'AI Agent & MCP Hardening',
-      price: '$2,000',
-      text: 'Turn a fragile LLM/agent prototype into dependable production software: MCP servers & tool schemas, deterministic guardrails, tenant isolation, token/cost caps, and automated CI evals.',
+      tag: 'Rung 1 · 2-Day Diagnostic',
+      title: 'Production Risk Audit',
+      price: '$1,800',
+      priceNote: 'flat · anchored to $1,000/day · 100% credited to Sprint within 30 days',
+      featured: false,
+      text: 'Written severity-ranked audit of your MCP server or Stripe/payment webhook pipeline before committing to a full build.',
       deliverables: [
-        'Scoped MCP server or multi-model agent workflow (Claude, OpenAI, Gemini)',
-        'Deterministic tool-call safety boundaries + human-in-the-loop checkpoints',
-        'Automated regression tests & runbook handed off in clean PRs',
+        'Line-by-line diff vs. MCP spec / OWASP agent threats OR webhook & outbox failure modes',
+        'Prioritized P0–P2 GitHub issues with exact architectural fixes',
+        '60-min recorded debrief — 100% of $1,800 deducts if you book a Sprint within 30 days',
       ],
+      ctaLabel: 'Book 2-Day Audit →',
     },
     {
-      tag: '5-Day Fixed Sprint',
-      title: 'Payments & Webhook Reliability',
-      price: '$2,000',
-      text: 'Eliminate duplicate charges, race conditions, and silent webhook drops across Stripe, billing, and money-movement backends.',
+      tag: 'Most Requested · 5-Day Sprint',
+      title: 'MCP or Payments Hardening Sprint',
+      price: '$5,500',
+      priceNote: 'flat · 2-week deep dive $9,500 · Day-1 Locked Acceptance Gate',
+      featured: true,
+      text: 'Pick one track: harden your MCP/AI agent write actions OR eliminate duplicate charges, race conditions, and silent webhook drops in your payment backend.',
       deliverables: [
-        'Idempotency keys, guarded state transitions & transactional outbox',
-        'Signed webhook verification, retry/replay tests & failure alerts',
-        'PostgreSQL query & index audit on hot financial paths',
+        'MCP Track: Stateless server, OAuth 2.1 / scoped JWTs, write audit logs & 50–100 case Golden Eval Set',
+        'Payments Track: Idempotent Stripe webhooks, transactional outbox & duplicate/out-of-order replay suite',
+        'Merged directly into your repo on Day 5 with CI tests, runbooks & 30-day conformity warranty',
       ],
+      ctaLabel: 'Lock a 5-Day Sprint →',
     },
     {
-      tag: 'Ongoing Retainer',
-      title: 'Fractional Senior Engineer',
-      price: '$60–$75/h',
-      text: '15–20 hours/week ($3,200–$4,500/mo) embedded directly with your CTO or engineering team shipping TypeScript, Rust, Go, Python, PostgreSQL, and AWS features.',
+      tag: 'Rung 3 · Ongoing Retainer',
+      title: 'Fractional Principal / Drift Watch',
+      price: '$5,500/mo',
+      priceNote: '15–20 h/wk · pause anytime · or $750/mo MCP/Eval Drift Watch',
+      featured: false,
+      text: 'Direct senior systems capacity embedded in your GitHub and Slack during US hours (UTC−3) — without $200k+ FTE overhead or agency handoffs.',
       deliverables: [
-        'Direct peer collaboration on Slack/GitHub during US hours (UTC−3)',
-        'End-to-end ownership: architecture, implementation, tests, CI & deploys',
-        'Weekly working demos — cancel or scale anytime',
+        '1 active implementation stream at a time + unlimited async PR & architecture reviews (24–48h SLA)',
+        'Pause billing anytime — unused days bank cleanly for your next release push',
+        'Optional $750/mo Drift Watch for monthly MCP spec, eval, and webhook regression checks',
       ],
+      ctaLabel: 'Discuss Retainer →',
     },
   ],
   proofStats: [
     { value: '10M+', label: 'real-money tx/day on AWS' },
-    { value: `${Math.floor(shopRhythm.sales / 1000)}k+`, label: 'live SaaS sales processed' },
+    { value: '30', label: 'live shops on our Rust SaaS' },
     { value: `${ezCommerce.migrations}`, label: 'Postgres migrations shipped' },
     { value: '7+', label: 'years prod backend & AI' },
   ],
   proofCards: [
     {
-      title: 'Regulated real-money AWS platform (10M+ tx/day)',
-      text: '4+ years as a core Go & TypeScript engineer on multi-tenant AWS serverless infrastructure (Lambda, API Gateway, DynamoDB, Aurora, SQS/SNS, Terraform) whose math/RNG products passed GLI certification.',
+      title: 'Multi-tenant Rust/Postgres commerce engine (30 live shops)',
+      text: `Built and operate a ${ezCommerce.crates}-crate Rust & PostgreSQL ERP/POS SaaS (${ezCommerce.releases} releases, ${ezCommerce.migrations} migrations) running live inventory ledgers, Mercado Pago webhooks, electronic invoicing, and an in-app AI assistant.`,
+      href: '/writing/splitting-a-543k-line-rust-monolith-into-30-crates/',
+      linkLabel: 'Read: Splitting a 543k-line Rust monolith →',
     },
     {
-      title: 'Ez-Commerce SaaS + multi-model AI assistant',
-      text: `Built and run a ${ezCommerce.crates}-crate Rust & PostgreSQL multi-tenant ERP/POS SaaS (${ezCommerce.releases} releases, ${ezCommerce.migrations} migrations) with an in-app AI assistant gated behind tenant isolation and idempotency.`,
-      href: '/writing/three-services-one-rust-binary/',
-      linkLabel: 'Read: Three services, one Rust binary →',
-    },
-    {
-      title: 'Iron Stack (Open-source MCP & AI guardrails)',
-      text: 'Published zero-cloud SQLite FTS5 MCP memory server (Official MCP Registry / Glama), Rust PreToolUse safety hooks, dual-viewport MCP browser, and CI regression gates for AI-assisted teams.',
+      title: 'Iron Stack & Claude Harness (Open-source MCP & guardrails)',
+      text: 'Inspect public production tooling before we ever speak: deterministic Rust PreToolUse safety hooks, zero-cloud SQLite FTS5 MCP memory server (Official MCP Registry), and CI regression gates.',
       href: 'https://github.com/arielonoriaga/iron-suite',
       linkLabel: 'Inspect github.com/arielonoriaga/iron-suite →',
     },
+    {
+      title: 'Regulated real-money AWS platform (10M+ tx/day)',
+      text: '4+ years as a core Go & TypeScript engineer on multi-tenant AWS serverless infrastructure (Lambda, API Gateway, DynamoDB, Aurora, SQS/SNS, Terraform) whose math/RNG products passed GLI certification.',
+      href: '/writing/deterministic-guardrails-for-ai-coding-agents-rust/',
+      linkLabel: 'Read: Deterministic guardrails in Rust →',
+    },
   ],
   steps: [
-    { title: 'Free 20-min scoping call.', text: 'Walk me through the repo, bottleneck, or feature. I tell you honestly in the call whether a 5-day sprint fits.' },
-    { title: 'Fixed written scope.', text: 'Clear deliverables, acceptance tests, and timeline before we write a single line of code. 50% to kick off, 50% on delivery.' },
-    { title: 'Daily PRs & clean handoff.', text: 'Working, tested code merged into your repo with zero lock-in — extend to a fractional retainer only if you want to.' },
+    { title: 'Optional 2-Day Audit ($1,800).', text: 'Severity-ranked diff of your repo against MCP or payment failure modes. 100% credited if you book a 5-Day Sprint within 30 days.' },
+    { title: 'Day 1 — Scope Lock & Failing Tests.', text: 'We lock the exact target workflows and write failing automated tests (Golden Eval Set or webhook chaos replay suite) on a clean branch.' },
+    { title: 'Days 2–4 — Branch Build (Zero Prod Downtime).', text: 'Every commit maps to a P0/P1 item with daily async Loom + PR updates. Production stays completely untouched.' },
+    { title: 'Day 5 — Live Validation, Merge & 30-Day Warranty.', text: 'Verified against real clients (Claude, ChatGPT, Cursor, VS Code) or live test-mode payment replays, merged with runbooks. Your team invests under 4 hours total.' },
+  ],
+  fit: [
+    'You have a live product (or staging repo) in Rust, TypeScript, Node, Go, or Postgres with real users or an imminent launch.',
+    'You need an MCP server, AI agent write-guardrails, or Stripe/webhook/outbox pipeline hardened fast without hiring a $200k+ Staff FTE.',
+    'You want deterministic CI tests, 100% repo ownership, and zero proprietary vendor lock-in.',
+  ],
+  notFit: [
+    'You want a generic prompt-wrapper demo or an exploratory slide deck with no codebase yet.',
+    'Your team cannot provide staging/test keys or 30 minutes on Day 1 to lock executable acceptance criteria.',
+    'You are shopping for the cheapest hourly contractor or need 24/7 on-call pager coverage.',
+  ],
+  guarantees: [
+    {
+      title: 'Day-1 Locked Executable Acceptance Gate',
+      text: 'On Day 1, we agree in writing on the exact automated acceptance tests. If any agreed test fails on Day 5, I either remediate at $0 until green or do not invoice.',
+    },
+    {
+      title: '100% Audit Credit (30 Days)',
+      text: 'Book a 5-Day Hardening Sprint within 30 days of a 2-Day Production Risk Audit and 100% of the $1,800 audit fee deducts from the sprint price.',
+    },
+    {
+      title: '30-Day Conformity Warranty & Clear Exclusions',
+      text: 'Any regression against the Day-1 acceptance tests within 30 days is fixed free. Sprints exclude UI redesigns, greenfield rewrites, and 24/7 pager duty.',
+    },
+  ],
+  faqs: [
+    {
+      q: 'Why can’t our team just use Claude/Cursor or bump the SDK?',
+      a: 'LLMs accelerate typing, not invariants. Bumping an SDK won’t fix missing transactional outbox locks, race conditions on partial refunds, tenant-isolation leaks across MCP tool calls, or silent prompt regressions. I put the guardrails and automated tests in place so your team—and their coding agents—can ship faster without breaking production.',
+    },
+    {
+      q: 'You work alone. What happens if you disappear?',
+      a: 'Every commit lands in your Git repository from Day 1 with standard open-source dependencies, runnable CI tests, and plain-English runbooks. Zero proprietary runtime, zero vendor lock-in—any senior engineer on your team can own it the morning after Day 5.',
+    },
+    {
+      q: 'Can we do this in-house?',
+      a: 'Yes—if you have a senior systems engineer with 2–3 uninterrupted weeks to study MCP spec breaking changes or Stripe edge-case failure modes. Most clients hire me because 5 days of fixed cost is cheaper than pulling a core engineer off roadmap revenue.',
+    },
+    {
+      q: 'Who owns the code?',
+      a: '100% yours upon delivery, whether or not you continue onto a retainer.',
+    },
+    {
+      q: 'What if we only need occasional help after the sprint?',
+      a: 'Choose the $750/mo Drift Watch plan (monthly spec/eval checks) or use the Fractional Principal Retainer and pause billing anytime—unused days bank cleanly for your next push.',
+    },
   ],
 };

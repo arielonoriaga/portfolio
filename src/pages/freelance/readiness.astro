@@ -1,0 +1,218 @@
+---
+import { site, person, freelanceEmail, bookingUrl } from '../../data/profile';
+import { READINESS_QUESTIONS, evaluateReadiness } from '../../data/readiness';
+
+const title = `Production MCP & Webhook Reliability Scorecard — ${person.name}`;
+const description =
+  '5-question production readiness check for AI agents, MCP servers, and Stripe/payment webhooks. Instant ungated risk score and P0/P1 remediation plan.';
+const initial = evaluateReadiness({
+  idempotency: 'partial',
+  tenant_auth: 'partial',
+  write_gates: 'no',
+  golden_evals: 'no',
+  alerts_limits: 'partial',
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <link rel="canonical" href={`${site}/freelance/readiness/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`${site}/freelance/readiness/`} />
+    <meta property="og:image" content={`${site}/og.png`} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home" href="/"><img src="/favicon.svg" alt="" width="30" height="30" /><span>{person.name}</span></a>
+      <nav>
+        <a href="/freelance/">← Back to Sprints</a>
+        <a href="/local-web/">Local Web (US)</a>
+        <a href="/cv/">CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="tag">Interactive Diagnostic · Zero Signup Required</p>
+      <h1>Production MCP &amp; Webhook Reliability Scorecard</h1>
+      <p class="dek">
+        Answer 5 architectural checks below. Get an instant production risk score (0–100) and the exact P0/P1 fixes to harden before shipping or scaling.
+      </p>
+
+      <div class="layout">
+        <form id="scorecard-form" class="questions" aria-label="Production readiness questions">
+          {READINESS_QUESTIONS.map((q, idx) => (
+            <fieldset class="q-card" data-qid={q.id}>
+              <legend>
+                <span class="q-meta">0{idx + 1} · {q.category} · {q.severity}</span>
+                <span class="q-title">{q.title}</span>
+              </legend>
+              <p class="q-detail">{q.detail}</p>
+              <div class="choices" role="radiogroup" aria-label={q.title}>
+                <label class="choice">
+                  <input type="radio" name={q.id} value="yes" />
+                  <span>Yes (Verified in CI)</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name={q.id} value="partial" checked={q.id === 'idempotency' || q.id === 'tenant_auth' || q.id === 'alerts_limits'} />
+                  <span>Partial / Manual</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name={q.id} value="no" checked={q.id === 'write_gates' || q.id === 'golden_evals'} />
+                  <span>Not Yet</span>
+                </label>
+              </div>
+            </fieldset>
+          ))}
+        </form>
+
+        <aside class="result-panel" aria-live="polite">
+          <p class="kicker">Instant ungated result</p>
+          <div class="score-row">
+            <span id="score-val" class="score-num">{initial.score}</span>
+            <span class="score-denom">/100</span>
+          </div>
+          <p id="score-band" class="band">{initial.band}</p>
+          <p class="rec-label">Recommended next step:</p>
+          <p id="score-rec" class="rec-text">{initial.recommendedOffer}</p>
+
+          <div class="findings-wrap">
+            <h2>Priority Remediation Queue</h2>
+            <ul id="findings-list" class="findings">
+              {initial.findings.map((f) => (
+                <li>
+                  <span class={`sev sev-${f.severity.toLowerCase()}`}>{f.severity}</span>
+                  <span><strong>{f.title}:</strong> {f.remediation}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="panel-cta">
+            <a id="email-brief-btn" class="btn primary" href={`mailto:${freelanceEmail}?subject=${encodeURIComponent('Free Written Technical Opinion (Scorecard Result)')}`}>
+              Send Scorecard for Free 24h Opinion →
+            </a>
+            <a class="btn" href={bookingUrl} target="_blank" rel="noopener">Book 20-Min Scoping Call</a>
+            <a class="back-link" href="/freelance/#sprints">Inspect Fixed-Scope Sprint Pricing →</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script is:inline define:vars={{ questions: READINESS_QUESTIONS, freelanceEmail }}>
+      const form = document.getElementById('scorecard-form');
+      const scoreEl = document.getElementById('score-val');
+      const bandEl = document.getElementById('score-band');
+      const recEl = document.getElementById('score-rec');
+      const listEl = document.getElementById('findings-list');
+      const emailBtn = document.getElementById('email-brief-btn');
+      const mult = { yes: 1, partial: 0.4, no: 0 };
+
+      function compute() {
+        let earned = 0;
+        let total = 0;
+        const findings = [];
+        for (const q of questions) {
+          total += q.weight;
+          const checked = form.querySelector(`input[name="${q.id}"]:checked`);
+          const level = checked ? checked.value : 'no';
+          earned += q.weight * (mult[level] ?? 0);
+          if (level !== 'yes') {
+            findings.push({ severity: q.severity, title: q.title, remediation: q.remediation, level });
+          }
+        }
+        const score = total > 0 ? Math.round((earned / total) * 100) : 0;
+        findings.sort((a, b) => (a.severity === b.severity ? 0 : a.severity === 'P0' ? -1 : 1));
+        let band = 'High Production Risk';
+        let rec = '5-Day Hardening Sprint ($5,500) with Day-1 Locked Acceptance Gate';
+        if (score >= 85) {
+          band = 'Production-Ready';
+          rec = '2-Day Production Risk Audit ($1,800) or $750/mo Drift Watch';
+        } else if (score >= 50) {
+          band = 'Exposed Under Load';
+          rec = '2-Day Production Risk Audit ($1,800 — 100% credited to 5-Day Sprint)';
+        }
+
+        scoreEl.textContent = String(score);
+        bandEl.textContent = band;
+        recEl.textContent = rec;
+
+        if (findings.length === 0) {
+          listEl.innerHTML = '<li><span class="sev sev-ok">OK</span><span>All 5 core reliability checks passed. Consider $750/mo Drift Watch for monthly MCP spec &amp; eval regression checks.</span></li>';
+        } else {
+          listEl.innerHTML = findings
+            .map(
+              (f) =>
+                `<li><span class="sev sev-${f.severity.toLowerCase()}">${f.severity}</span><span><strong>${f.title}:</strong> ${f.remediation}</span></li>`
+            )
+            .join('');
+        }
+
+        const gapLines = findings.map((f) => `- [${f.severity}] ${f.title} (${f.level})`).join('\n') || '- None (score 100/100)';
+        const body = `Hi Ariel,\n\nMy Production MCP & Webhook Scorecard result: ${score}/100 (${band}).\n\nOpen gaps:\n${gapLines}\n\n1. Stack & system:\n2. What needs to ship or stop breaking:\n3. Target timeline:\n`;
+        emailBtn.href = `mailto:${freelanceEmail}?subject=${encodeURIComponent(`Written Opinion Request — Readiness Score ${score}/100`)}&body=${encodeURIComponent(body)}`;
+      }
+
+      form.addEventListener('change', compute);
+      compute();
+    </script>
+  </body>
+</html>
+
+<style>
+  :global(:root) { --void: oklch(98% 0.006 240); --deep: oklch(95.5% 0.012 240); --ink: oklch(24% 0.045 255); --ink-soft: oklch(42% 0.04 250); --blue: oklch(50% 0.2 235); --blue-deep: oklch(40% 0.18 240); --gold: oklch(80% 0.15 85); --orange: oklch(68% 0.17 50); --green: oklch(52% 0.16 150); --red: oklch(54% 0.2 25); }
+  :global(body) { margin: 0; background: var(--void); color: var(--ink); font-family: 'Figtree', -apple-system, 'Segoe UI', Arial, sans-serif; font-size: 1.04rem; line-height: 1.55; }
+  :global(*, *::before, *::after) { box-sizing: border-box; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 68rem; margin: 0 auto; padding: 1rem 1.25rem; border-bottom: 3px solid var(--ink); }
+  .home { display: flex; align-items: center; gap: 0.55rem; color: var(--ink); text-decoration: none; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  nav { display: flex; gap: 1.15rem; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 68rem; margin: 0 auto; padding: clamp(1.75rem, 5vw, 3.25rem) 1.25rem 4rem; }
+  .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--void); background: var(--ink); padding: 0.35rem 0.65rem; margin: 0 0 1rem; }
+  h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 0.85rem; max-width: 48rem; }
+  .dek { font-size: 1.12rem; color: var(--ink-soft); max-width: 46rem; margin: 0 0 2rem; padding-left: 1rem; border-left: 6px solid var(--orange); }
+  .layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 1fr); align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  .questions { display: grid; gap: 1rem; }
+  .q-card { margin: 0; background: #fff; border: 3px solid var(--ink); padding: 1.1rem 1.2rem; box-shadow: 5px 5px 0 var(--ink); }
+  .q-card legend { display: grid; gap: 0.25rem; padding: 0; margin-bottom: 0.4rem; }
+  .q-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--blue-deep); text-transform: uppercase; font-weight: 700; }
+  .q-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.08rem; color: var(--ink); }
+  .q-detail { margin: 0 0 0.85rem; color: var(--ink-soft); font-size: 0.95rem; }
+  .choices { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .choice { display: inline-flex; align-items: center; gap: 0.45rem; border: 2px solid var(--ink); padding: 0.42rem 0.7rem; background: var(--deep); cursor: pointer; font-size: 0.9rem; font-weight: 600; }
+  .choice:has(input:checked) { background: var(--ink); color: var(--void); }
+  .choice input { accent-color: var(--gold); }
+  .result-panel { position: sticky; top: 1.25rem; background: #fff; border: 3px solid var(--ink); padding: 1.35rem; box-shadow: 6px 6px 0 var(--blue); }
+  .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-transform: uppercase; color: var(--blue-deep); font-weight: 700; margin: 0 0 0.35rem; }
+  .score-row { display: flex; align-items: baseline; gap: 0.3rem; }
+  .score-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 3.4rem; line-height: 1; }
+  .score-denom { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; color: var(--ink-soft); }
+  .band { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; margin: 0.35rem 0 0.9rem; color: var(--blue-deep); }
+  .rec-label { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+  .rec-text { font-weight: 700; margin: 0.2rem 0 1.1rem; padding: 0.65rem 0.8rem; background: var(--deep); border-left: 5px solid var(--gold); font-size: 0.95rem; }
+  .findings-wrap h2 { font-family: 'Syne', sans-serif; font-size: 1.05rem; margin: 0 0 0.65rem; }
+  .findings { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: 0.6rem; font-size: 0.9rem; }
+  .findings li { display: flex; align-items: flex-start; gap: 0.55rem; }
+  .sev { flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.4rem; color: #fff; background: var(--red); margin-top: 0.15rem; }
+  .sev-p1 { background: var(--orange); color: var(--ink); }
+  .sev-ok { background: var(--green); }
+  .panel-cta { display: grid; gap: 0.65rem; }
+  .btn { display: block; text-align: center; padding: 0.65rem 1rem; border: 3px solid var(--ink); background: #fff; color: var(--ink); text-decoration: none; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+  .btn.primary { background: var(--blue); color: #fff; box-shadow: 4px 4px 0 var(--gold); }
+  .back-link { text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--blue-deep); text-decoration: none; margin-top: 0.2rem; }
+  .back-link:hover { text-decoration: underline; }
+</style>

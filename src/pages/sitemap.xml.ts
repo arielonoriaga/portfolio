@@ -9,6 +9,8 @@ export const GET: APIRoute = () => {
     { loc: `${site}/`, lastmod: today },
     { loc: `${site}/cv/`, lastmod: today },
     { loc: `${site}/freelance/`, lastmod: today },
+    { loc: `${site}/freelance/readiness/`, lastmod: today },
+    { loc: `${site}/local-web/`, lastmod: today },
     { loc: `${site}/services/`, lastmod: today },
     { loc: `${site}/writing/`, lastmod: posts[0]?.date ?? today },
     ...posts.map((p) => ({ loc: `${site}/writing/${p.slug}/`, lastmod: p.date })),
