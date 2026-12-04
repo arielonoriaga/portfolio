@@ -298,3 +298,78 @@ export const services = {
     { title: 'Projects', price: 'Fixed price', text: 'Quoted after discovery. Most first projects land between $3k and $15k.' },
   ],
 };
+
+export const freelanceEmail = 'onoriagaariel+jobs@gmail.com';
+
+export const freelanceMailto =
+  `mailto:${freelanceEmail}?subject=${encodeURIComponent('Freelance sprint inquiry: [your company]')}` +
+  `&body=${encodeURIComponent("What you are building (AI / backend / payments):\n\nWhat needs fixing or shipping first:\n\nTarget timeline:\n")}`;
+
+export const freelance = {
+  headline: 'Ship production AI agents and bulletproof backends in 5-day fixed-price sprints.',
+  dek: 'For US & global startups that need senior AI, Rust, Go, or TypeScript engineering shipped this week — without a 6-week hiring loop or agency markup. Argentina (UTC−3), full US business-hours overlap.',
+  sprints: [
+    {
+      tag: '5-Day Fixed Sprint',
+      title: 'AI Agent & MCP Hardening',
+      price: '$2,000',
+      text: 'Turn a fragile LLM/agent prototype into dependable production software: MCP servers & tool schemas, deterministic guardrails, tenant isolation, token/cost caps, and automated CI evals.',
+      deliverables: [
+        'Scoped MCP server or multi-model agent workflow (Claude, OpenAI, Gemini)',
+        'Deterministic tool-call safety boundaries + human-in-the-loop checkpoints',
+        'Automated regression tests & runbook handed off in clean PRs',
+      ],
+    },
+    {
+      tag: '5-Day Fixed Sprint',
+      title: 'Payments & Webhook Reliability',
+      price: '$2,000',
+      text: 'Eliminate duplicate charges, race conditions, and silent webhook drops across Stripe, billing, and money-movement backends.',
+      deliverables: [
+        'Idempotency keys, guarded state transitions & transactional outbox',
+        'Signed webhook verification, retry/replay tests & failure alerts',
+        'PostgreSQL query & index audit on hot financial paths',
+      ],
+    },
+    {
+      tag: 'Ongoing Retainer',
+      title: 'Fractional Senior Engineer',
+      price: '$60–$75/h',
+      text: '15–20 hours/week ($3,200–$4,500/mo) embedded directly with your CTO or engineering team shipping TypeScript, Rust, Go, Python, PostgreSQL, and AWS features.',
+      deliverables: [
+        'Direct peer collaboration on Slack/GitHub during US hours (UTC−3)',
+        'End-to-end ownership: architecture, implementation, tests, CI & deploys',
+        'Weekly working demos — cancel or scale anytime',
+      ],
+    },
+  ],
+  proofStats: [
+    { value: '10M+', label: 'real-money tx/day on AWS' },
+    { value: `${Math.floor(shopRhythm.sales / 1000)}k+`, label: 'live SaaS sales processed' },
+    { value: `${ezCommerce.migrations}`, label: 'Postgres migrations shipped' },
+    { value: '7+', label: 'years prod backend & AI' },
+  ],
+  proofCards: [
+    {
+      title: 'Regulated real-money AWS platform (10M+ tx/day)',
+      text: '4+ years as a core Go & TypeScript engineer on multi-tenant AWS serverless infrastructure (Lambda, API Gateway, DynamoDB, Aurora, SQS/SNS, Terraform) whose math/RNG products passed GLI certification.',
+    },
+    {
+      title: 'Ez-Commerce SaaS + multi-model AI assistant',
+      text: `Built and run a ${ezCommerce.crates}-crate Rust & PostgreSQL multi-tenant ERP/POS SaaS (${ezCommerce.releases} releases, ${ezCommerce.migrations} migrations) with an in-app AI assistant gated behind tenant isolation and idempotency.`,
+      href: '/writing/three-services-one-rust-binary/',
+      linkLabel: 'Read: Three services, one Rust binary →',
+    },
+    {
+      title: 'Iron Stack (Open-source MCP & AI guardrails)',
+      text: 'Published zero-cloud SQLite FTS5 MCP memory server (Official MCP Registry / Glama), Rust PreToolUse safety hooks, dual-viewport MCP browser, and CI regression gates for AI-assisted teams.',
+      href: 'https://github.com/arielonoriaga/iron-suite',
+      linkLabel: 'Inspect github.com/arielonoriaga/iron-suite →',
+    },
+  ],
+  steps: [
+    { title: 'Free 20-min scoping call.', text: 'Walk me through the repo, bottleneck, or feature. I tell you honestly in the call whether a 5-day sprint fits.' },
+    { title: 'Fixed written scope.', text: 'Clear deliverables, acceptance tests, and timeline before we write a single line of code. 50% to kick off, 50% on delivery.' },
+    { title: 'Daily PRs & clean handoff.', text: 'Working, tested code merged into your repo with zero lock-in — extend to a fractional retainer only if you want to.' },
+  ],
+};
