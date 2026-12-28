@@ -1,6 +1,13 @@
 // The write-ups, newest first. Each entry has a matching Markdown file in src/pages/writing/.
 export const posts = [
   {
+    slug: 'hardening-an-ai-order-agent-in-rust-and-postgres',
+    title: "Hardening an AI order agent in Rust and PostgreSQL: four bugs that prompts can't fix",
+    description:
+      'Why production bugs in an AI chat-ordering agent came from quote-vs-checkout drift, concurrent turns, fail-closed billing lookups, and ambiguous notification retries — and how we fixed each one in Rust and PostgreSQL.',
+    date: '2026-12-28',
+  },
+  {
     slug: 'deterministic-guardrails-for-ai-coding-agents-rust',
     title: 'Deterministic guardrails for AI coding agents: intercepting tool calls in Rust',
     description:
